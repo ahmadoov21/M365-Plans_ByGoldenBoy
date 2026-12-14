@@ -85,7 +85,7 @@
     "INSIDER_RISK": "Insider Risk Management: detects data theft and leaks by employees (e.g. before departure) with pseudonymization; Adaptive Protection links it to DLP.",
     "INSIDER_RISK_MANAGEMENT": "Insider Risk Management - Exchange: collects Exchange signals (e.g. emails to external recipients) for Insider Risk Management.",
     "MICROSOFT_COMMUNICATION_COMPLIANCE": "Communication Compliance (current): monitors Teams, Exchange and Viva Engage against policies such as harassment, sensitive information sharing and conflicts of interest.",
-    "COMMUNICATIONS_COMPLIANCE": "Legacy Communication Compliance, marked Retired by Microsoft. Replaced by MICROSOFT_COMMUNICATION_COMPLIANCE.",
+    "COMMUNICATIONS_COMPLIANCE": "Legacy Communication Compliance plan. Microsoft marks it RETIRED in some SKUs (including E5); the current plan is MICROSOFT_COMMUNICATION_COMPLIANCE.",
     "INFORMATION_BARRIERS": "Ethical walls that stop specific groups from communicating or sharing in Teams and SharePoint.",
     "LOCKBOX_ENTERPRISE": "Customer Lockbox: Microsoft engineers cannot access your data during support without your explicit approval.",
     "CustomerLockboxA_Enterprise": "Customer Lockbox (A): an additional Customer Lockbox component covering more workloads. Same idea: no Microsoft access without your approval.",
