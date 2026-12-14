@@ -104,5 +104,9 @@
     "MDCA": "Microsoft Defender for Cloud Apps - CASB لتطبيقات الـ SaaS",
     "MDR": "Managed Detection & Response - خدمة SOC مُدارة من Microsoft (Defender Experts for XDR أو MDR)، بتنشرى لحالها ومش جزء من أي رخصة بهالجدول"
   },
-  "watch_new_sku_regex": "Defender|Purview|Entra|Security|Compliance|Business Premium|\\bE5\\b|\\bE3\\b|Intune|Sentinel"
+  "watch_new_sku_regex": "Defender|Purview|Entra|Security|Compliance|Business Premium|\\bE5\\b|\\bE3\\b|Intune|Sentinel",
+  "addon_only_columns": [
+    "Defender Suite (add-on)",
+    "Purview Suite (add-on)"
+  ]
 }

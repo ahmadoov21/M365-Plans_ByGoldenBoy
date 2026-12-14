@@ -88,7 +88,8 @@ def resolve_columns(skus):
     for label, selectors in CONFIG["columns"].items():
         members = [resolve(skus, s) for s in selectors]
         if not all(members):
-            missing = [s for s, m in zip(selectors, members) if not m]
+            missing = [re.sub(r"[\^$()?]", "", s[3:]) if s.startswith("re:") else s
+                       for s, m in zip(selectors, members) if not m]
             warnings.append(f"العمود '{label}' مخفي: Microsoft لسا ما نشرت {', '.join(missing)} بالـ CSV الرسمي. رح يطلع لحالو أول ما تنشره.")
             continue
         plans = set().union(*(m["plans"] for m in members))
@@ -159,11 +160,12 @@ thead th small{display:block;font-weight:400;opacity:.7;font-size:11px}
 td.plan{direction:ltr;text-align:left;min-width:230px}
 td.plan b{display:block}
 td.plan code{color:var(--muted);font-size:11px}
-td.desc{min-width:340px;max-width:520px}
-td.mark{text-align:center;font-size:16px;width:110px}
+td.desc{min-width:320px;max-width:430px}
+td.mark{text-align:center;font-size:16px;width:92px}
 .yes{color:var(--ok);font-weight:700}.no{color:#cbd5e1}
 tr.diff td{background:var(--diff)}
-tr.cat td{background:var(--cat);font-weight:700;direction:ltr;text-align:left}
+tr.cat td{background:var(--cat);font-weight:700;text-align:right;unicode-bidi:plaintext}
+thead th.add{background:#334155}
 details summary{cursor:pointer;font-weight:600}
 footer{color:var(--muted);font-size:12px;margin-top:26px}
 """
@@ -193,6 +195,7 @@ def render(skus, plans, cols, changelog, last_mod):
     src = CONFIG["source"]
     cats = list(CONFIG["categories"].keys())
     descs = CONFIG["descriptions"]
+    addon_only = set(CONFIG.get("addon_only_columns", []))
     p = []
     a = p.append
     a(f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -240,7 +243,8 @@ def render(skus, plans, cols, changelog, last_mod):
     a('<label><input type="checkbox" id="diff"> الفروقات بس</label><span class="count" id="cnt"></span></div>')
     a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th>شو بتشمل</th>')
     for label, c in cols.items():
-        a(f'<th class="lic" dir="ltr">{E(label)}<small>{len(c["plans"])} security plans</small></th>')
+        tag = " add" if label in addon_only else ""
+        a(f'<th class="lic{tag}" dir="ltr">{E(label)}<small>{len(c["plans"])} security plans</small></th>')
     a("</tr></thead>")
     span = len(cols) + 2
     for cat in cats:
@@ -251,15 +255,16 @@ def render(skus, plans, cols, changelog, last_mod):
         for i in ids:
             pl = plans[i]
             hits = [i in c["plans"] for c in cols.values()]
+            base_hits = [i in c["plans"] for l, c in cols.items() if l not in addon_only]
             desc = descs.get(pl["name"], "—")
-            klass = "row" if all(hits) else "row diff"
+            klass = "row" if all(base_hits) else "row diff"
             text = f"{pl['friendly']} {pl['name']} {desc}".lower()
             a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc">{E(desc)}</td>')
             a("".join(f'<td class="mark">{"<span class=yes>&#10004;</span>" if h else "<span class=no>&mdash;</span>"}</td>' for h in hits))
             a("</tr>")
         a("</tbody>")
     a("</table></div></section>")
-    a(f"""<footer>الصفوف المظللة فيها plans مش موجودة بكل الرخص. المقارنة على مستوى الـ service plan حسب بيانات Microsoft الرسمية، والـ SKUs اللي Microsoft ما نشرتها بالـ CSV لسا ما بتبين هون.
+    a(f"""<footer>الصفوف المظللة فيها plans مش موجودة بكل الرخص (أعمدة الـ add-on لحالها، الرمادية، ما بتنحسب بالمقارنة). المقارنة على مستوى الـ service plan حسب بيانات Microsoft الرسمية، والـ SKUs اللي Microsoft ما نشرتها بالـ CSV لسا ما بتبين هون.
 الأعمدة اللي فيها "+" هي رخصة أساسية مع add-on، ومحسوبة كاتحاد الـ plans تبع الاتنين.</footer>
 </div><script>{JS}</script></body></html>""")
     return "".join(p)
