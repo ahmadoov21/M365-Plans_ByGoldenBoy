@@ -193,23 +193,6 @@ footer{color:var(--muted);font-size:12px;margin-top:26px}
 """
 
 JS = """
-// Draw one outline around each group of adjacent included (tick) cells, per category, on visible rows only.
-const EDGE='#dc2626';
-function outline(box){
-  box.querySelectorAll('tbody').forEach(tb=>{
-    const rows=[...tb.querySelectorAll('tr.row')].filter(r=>!r.hidden).map(r=>[...r.querySelectorAll('td.mark')]);
-    const yes=(i,j)=>i>=0&&i<rows.length&&j>=0&&j<rows[i].length&&rows[i][j].dataset.on==='1';
-    rows.forEach((cells,i)=>cells.forEach((td,j)=>{
-      if(!yes(i,j)){td.style.boxShadow='';return}
-      const s=[];
-      if(!yes(i-1,j))s.push('inset 0 2px 0 '+EDGE);
-      if(!yes(i+1,j))s.push('inset 0 -2px 0 '+EDGE);
-      if(!yes(i,j-1))s.push('inset 2px 0 0 '+EDGE);
-      if(!yes(i,j+1))s.push('inset -2px 0 0 '+EDGE);
-      td.style.boxShadow=s.join(',');
-    }));
-  });
-}
 function wire(box){
   const q=box.querySelector('.q'),diff=box.querySelector('.diff'),cat=box.querySelector('.cat'),cnt=box.querySelector('.count');
   function apply(){
@@ -223,7 +206,6 @@ function wire(box){
       tb.querySelector('tr.cat').hidden=!any;
     });
     cnt.textContent=shown+' service plans';
-    outline(box);
   }
   [q,diff,cat].forEach(el=>el.addEventListener('input',apply));apply();
 }
@@ -237,7 +219,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.view);history.rep
 show((location.hash||'').slice(1)&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):tabs[0].dataset.view);
 """
 
-FOOTER = """Red outlines group neighbouring licenses that share the same plan. "Differences only" hides plans that are included in every license in the table (standalone add-on columns are excluded from this check). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus one or more add-ons, calculated as the union of their plans."""
+FOOTER = """"Differences only" hides plans that are included in every license in the table (standalone add-on columns are excluded from this check). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus one or more add-ons, calculated as the union of their plans."""
 
 
 TYPE_LABEL = {"added": "Added", "removed": "Removed", "new_sku": "New SKU", "retired_sku": "Retired SKU"}
