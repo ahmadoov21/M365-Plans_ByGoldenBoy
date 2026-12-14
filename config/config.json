@@ -94,7 +94,30 @@
     "DATA_INVESTIGATIONS": "Data Investigations: legacy feature for data-leak investigations, marked Retired by Microsoft.",
     "EQUIVIO_ANALYTICS": "eDiscovery Premium: cases with custodians, legal hold, review sets and analytics (near-duplicates, email threading, relevance).",
     "M365_ADVANCED_AUDITING": "Audit Premium: 1-year audit log retention by default (up to 10 years with an add-on), custom audit retention policies, and higher Management API bandwidth.",
-    "M365_AUDIT_PLATFORM": "Audit Platform: the underlying service for Audit Premium (longer retention and additional events)."
+    "M365_AUDIT_PLATFORM": "Audit Platform: the underlying service for Audit Premium (longer retention and additional events).",
+    "M365_COPILOT_APPS": "Copilot inside Word, Excel, PowerPoint, Outlook and other Microsoft 365 apps, grounded in the user's work data and limited to what the user already has permission to access.",
+    "M365_COPILOT_TEAMS": "Copilot in Teams meetings, calls and chats: recaps, summaries, action items and questions over the conversation.",
+    "M365_COPILOT_BUSINESS_CHAT": "Microsoft 365 Copilot Chat grounded in work data (email, files, meetings, chats) through Microsoft Graph, respecting existing permissions.",
+    "M365_COPILOT_INTELLIGENT_SEARCH": "AI-powered semantic search across Microsoft 365 content.",
+    "M365_COPILOT_SHAREPOINT": "Copilot in SharePoint: AI help to create and update sites and pages, and agents built on SharePoint content.",
+    "GRAPH_CONNECTORS_COPILOT": "Copilot (Graph) connectors that index external data into Microsoft Graph so Copilot can use it; results are permission-trimmed.",
+    "M365_COPILOT_CONNECTORS": "Power Platform connectors that let Copilot and agents call external services and data sources.",
+    "Bing_Chat_Enterprise": "Microsoft 365 Copilot Chat (web-grounded) with enterprise data protection for signed-in Entra users: prompts and responses are not used to train the underlying models. Microsoft lists the E3 entry as RETIRED.",
+    "COPILOT_STUDIO_IN_COPILOT_FOR_M365": "Copilot Studio inside Microsoft 365 Copilot: build and extend agents that work with Microsoft 365 data.",
+    "POWER_VIRTUAL_AGENTS_O365_P2": "Copilot Studio (formerly Power Virtual Agents) for Microsoft 365: build basic agents and chatbots in Teams with standard connectors.",
+    "POWER_VIRTUAL_AGENTS_O365_P3": "Copilot Studio (formerly Power Virtual Agents) for Microsoft 365: build basic agents and chatbots in Teams with standard connectors.",
+    "AGENT_365": "Agent 365: central control plane to inventory, govern and monitor AI agents in the tenant.",
+    "DEFENDER_FOR_AI": "Microsoft Defender threat protection extended to AI agents and AI apps.",
+    "ENTRA_ID_GOV_FOR_ASSISTIVE_AGENTS": "Entra ID Governance applied to agent identities: lifecycle, access packages and access reviews for AI agents.",
+    "ENTRA_NETWORK_CONTROLS_FOR_ASSISTIVE_AGENTS": "Entra network controls (Global Secure Access) applied to AI agent traffic.",
+    "INFORMATION_PROTECTION_FOR_AGENTS": "Purview Information Protection for agents: sensitivity labels and their protections honored in agent interactions.",
+    "DATA_LOSS_PREVENTION_FOR_AGENTS": "Purview DLP for agents: policies that stop sensitive data from flowing through AI agent prompts and responses.",
+    "DATA_LIFECYCLE_MANAGEMENT_FOR_AGENTS": "Purview Data Lifecycle Management for agents: retention and deletion policies for agent interactions.",
+    "INSIDER_RISK_MANAGEMENT_FOR_AGENTS": "Purview Insider Risk Management for agents: detects risky activity involving AI agents.",
+    "COMMUNICATION_COMPLIANCE_FOR_AGENTS": "Purview Communication Compliance for agents: policy monitoring of agent conversations.",
+    "EDISCOVERY_FOR_AGENTS": "Purview eDiscovery for agents: search, hold and export agent interactions for legal and investigation cases.",
+    "AUDIT_FOR_AGENTS": "Purview Audit for agents: audit logging of agent activity.",
+    "COMPLIANCE_MANAGER_FOR_AGENTS": "Purview Compliance Manager for agents: assessments and improvement actions covering AI agent use."
   },
   "legend": {
     "MDE": "Microsoft Defender for Endpoint - Device protection, available as Plan 1 and Plan 2",
@@ -102,11 +125,66 @@
     "MDO": "Microsoft Defender for Office 365 - Protection for email, Teams, SharePoint and OneDrive",
     "MDI": "Microsoft Defender for Identity - Protection for on-prem Active Directory",
     "MDCA": "Microsoft Defender for Cloud Apps - CASB for SaaS applications",
-    "MDR": "Managed Detection & Response - A Microsoft-managed SOC service (Defender Experts for XDR / MDR), sold separately and not part of any license in this matrix"
+    "MDR": "Managed Detection & Response - A Microsoft-managed SOC service (Defender Experts for XDR / MDR), sold separately and not part of any license in this matrix",
+    "E7": "Microsoft 365 E7 - Per Microsoft's CSV, includes Microsoft 365 Copilot, Agent 365 and the security and compliance plans for AI agents"
   },
-  "watch_new_sku_regex": "Defender|Purview|Entra|Security|Compliance|Business Premium|\\bE5\\b|\\bE3\\b|Intune|Sentinel",
+  "watch_new_sku_regex": "Defender|Purview|Entra|Security|Compliance|Business Premium|\\bE5\\b|\\bE3\\b|Intune|Sentinel|Copilot|Agent 365|\\bE7\\b",
   "addon_only_columns": [
     "Defender Suite (add-on)",
     "Purview Suite (add-on)"
+  ],
+  "security_intro": "Core security service plans (identity, endpoint, email, cloud apps, device management and Purview) across Microsoft 365 licenses and security add-ons.",
+  "extra_views": [
+    {
+      "id": "copilot",
+      "title": "Copilot & AI",
+      "heading": "Copilot & AI Matrix",
+      "intro": "Microsoft 365 Copilot, Copilot Chat and the security, governance and compliance controls Microsoft licenses for AI agents (Agent 365, Microsoft 365 E7). Same official source, same daily update.",
+      "columns": {
+        "Business Premium": [
+          "SPB"
+        ],
+        "BP + M365 Copilot": [
+          "SPB",
+          "Microsoft_365_Copilot"
+        ],
+        "M365 E3": [
+          "SPE_E3"
+        ],
+        "M365 E5": [
+          "SPE_E5"
+        ],
+        "E5 + M365 Copilot": [
+          "SPE_E5",
+          "Microsoft_365_Copilot"
+        ],
+        "E5 + Copilot + Agent 365": [
+          "SPE_E5",
+          "Microsoft_365_Copilot",
+          "AGENT_365"
+        ],
+        "M365 E7": [
+          "MICROSOFT_365_E7"
+        ],
+        "M365 Copilot (add-on)": [
+          "Microsoft_365_Copilot"
+        ],
+        "Agent 365 (add-on)": [
+          "AGENT_365"
+        ]
+      },
+      "addon_only_columns": [
+        "M365 Copilot (add-on)",
+        "Agent 365 (add-on)"
+      ],
+      "categories": {
+        "Microsoft 365 Copilot": "^(M365_COPILOT_|GRAPH_CONNECTORS_COPILOT)",
+        "Copilot Chat & data protection": "^Bing_Chat_Enterprise",
+        "Agent building - Copilot Studio": "^(COPILOT_STUDIO_IN_COPILOT_FOR_M365|POWER_VIRTUAL_AGENTS_O365_)",
+        "Agent management - Microsoft Agent 365": "^AGENT_365\\b",
+        "AI threat protection & identity for agents": "^(DEFENDER_FOR_AI|ENTRA_\\w*_FOR_ASSISTIVE_AGENTS)",
+        "AI data security & compliance - Purview for agents": "^\\w+_FOR_AGENTS\\b"
+      }
+    }
   ]
 }

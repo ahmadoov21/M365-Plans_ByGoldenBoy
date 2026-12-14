@@ -48,11 +48,22 @@ def fetch_csv(local_path=None):
     return rows, last_mod, hashlib.sha256(raw).hexdigest()
 
 
-def categorize(text):
-    for cat, pattern in CONFIG["categories"].items():
+def categorize(view, plan):
+    text = f"{plan['name']} | {plan['friendly']}"
+    for cat, pattern in view["categories"].items():
         if re.search(pattern, text, re.I):
             return cat
     return None
+
+
+def views():
+    """Each view = one matrix tab. 'security' comes from the top-level config keys."""
+    out = [{"id": "security", "title": "Security", "heading": "Security Matrix",
+            "intro": CONFIG.get("security_intro", ""), "columns": CONFIG["columns"],
+            "categories": CONFIG["categories"], "addon_only": set(CONFIG.get("addon_only_columns", []))}]
+    for v in CONFIG.get("extra_views", []):
+        out.append({**v, "addon_only": set(v.get("addon_only_columns", []))})
+    return out
 
 
 def build_index(rows):
@@ -62,13 +73,12 @@ def build_index(rows):
         pid = (r.get("Service_Plan_Id") or "").strip().lower()
         if not sid or not pid:
             continue
-        sku = skus.setdefault(sid, {"id": sid, "name": (r.get("Product_Display_Name") or "").strip(), "plans": set()})
+        sku = skus.setdefault(sid, {"id": sid, "name": (r.get("Product_Display_Name") or "").strip(), "all": set()})
         if pid not in plans:
             name = (r.get("Service_Plan_Name") or "").strip()
             friendly = (r.get("Service_Plans_Included_Friendly_Names") or "").strip()
-            plans[pid] = {"id": pid, "name": name, "friendly": friendly or name, "cat": categorize(f"{name} | {friendly}")}
-        if plans[pid]["cat"]:
-            sku["plans"].add(pid)
+            plans[pid] = {"id": pid, "name": name, "friendly": friendly or name}
+        sku["all"].add(pid)
     return skus, plans
 
 
@@ -83,40 +93,43 @@ def resolve(skus, selector):
     return skus.get(selector)
 
 
-def resolve_columns(skus):
+def resolve_columns(view, skus, plans):
     cols = {}
-    for label, selectors in CONFIG["columns"].items():
+    for label, selectors in view["columns"].items():
         members = [resolve(skus, s) for s in selectors]
         if not all(members):
             missing = [re.sub(r"[\^$()?]", "", s[3:]) if s.startswith("re:") else s
                        for s, m in zip(selectors, members) if not m]
-            warnings.append(f"Column '{label}' is hidden: Microsoft has not yet published {', '.join(missing)} in the official CSV. It will appear automatically once published.")
+            warnings.append(f"{view['title']} — column '{label}' is hidden: Microsoft has not yet published {', '.join(missing)} in the official CSV. It will appear automatically once published.")
             continue
-        plans = set().union(*(m["plans"] for m in members))
-        cols[label] = {"skus": members, "plans": plans}
+        all_ids = set().union(*(m["all"] for m in members))
+        cols[label] = {"skus": members, "plans": {p for p in all_ids if view["cat"].get(p)}}
     return cols
 
 
-def detect_changes(skus, plans, cols, prev):
+def tracked_plans(sku, relevant):
+    return {p for p in sku["all"] if p in relevant}
+
+
+def detect_changes(skus, plans, tracked, relevant, prev):
     if prev is None:
         return []
     today = datetime.now(RIYADH).strftime("%Y-%m-%d")
     out = []
-    tracked = {m["id"]: m for c in cols.values() for m in c["skus"]}
     for sid, sku in tracked.items():
         if sid not in prev:
             continue
-        old = set(prev[sid])
-        for pid in sorted(sku["plans"] - old):
+        old, new = set(prev[sid]), tracked_plans(sku, relevant)
+        for pid in sorted(new - old):
             out.append({"date": today, "type": "added", "sku": sku["name"], "detail": plans[pid]["friendly"]})
-        for pid in sorted(old - sku["plans"]):
+        for pid in sorted(old - new):
             name = plans[pid]["friendly"] if pid in plans else pid
             out.append({"date": today, "type": "removed", "sku": sku["name"], "detail": name})
     watch = CONFIG["watch_new_sku_regex"]
     for sid, sku in skus.items():
         if sid not in prev and re.search(watch, sku["name"], re.I):
-            out.append({"date": today, "type": "new_sku", "sku": sku["name"],
-                        "detail": f"String_Id: {sid} — {len(sku['plans'])} security plans"})
+            n = len(tracked_plans(sku, relevant))
+            out.append({"date": today, "type": "new_sku", "sku": sku["name"], "detail": f"String_Id: {sid} — {n} security/AI plans"})
     for sid in prev:
         if sid not in skus and re.search(watch, sid, re.I):
             out.append({"date": today, "type": "retired_sku", "sku": sid, "detail": "No longer listed in Microsoft's CSV"})
@@ -169,37 +182,87 @@ tr.cat td{background:var(--cat);font-weight:700;text-align:left}
 thead th.add{background:#334155}
 details summary{cursor:pointer;font-weight:600}
 footer{color:var(--muted);font-size:12px;margin-top:26px}
+.tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:14px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;color:var(--muted);cursor:pointer}
+.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+.intro{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:1000px}
 """
 
 JS = """
-const q=document.getElementById('q'),diff=document.getElementById('diff'),cat=document.getElementById('cat'),cnt=document.getElementById('cnt');
-function apply(){
-  const term=q.value.trim().toLowerCase();let shown=0;
-  document.querySelectorAll('tbody').forEach(tb=>{
-    const okCat=!cat.value||tb.dataset.cat===cat.value;let any=false;
-    tb.querySelectorAll('tr.row').forEach(tr=>{
-      const v=okCat&&(!diff.checked||tr.classList.contains('diff'))&&(!term||tr.dataset.text.includes(term));
-      tr.hidden=!v;if(v){any=true;shown++}
+function wire(box){
+  const q=box.querySelector('.q'),diff=box.querySelector('.diff'),cat=box.querySelector('.cat'),cnt=box.querySelector('.count');
+  function apply(){
+    const term=q.value.trim().toLowerCase();let shown=0;
+    box.querySelectorAll('tbody').forEach(tb=>{
+      const okCat=!cat.value||tb.dataset.cat===cat.value;let any=false;
+      tb.querySelectorAll('tr.row').forEach(tr=>{
+        const v=okCat&&(!diff.checked||tr.classList.contains('diff'))&&(!term||tr.dataset.text.includes(term));
+        tr.hidden=!v;if(v){any=true;shown++}
+      });
+      tb.querySelector('tr.cat').hidden=!any;
     });
-    tb.querySelector('tr.cat').hidden=!any;
-  });
-  cnt.textContent=shown+' service plans';
+    cnt.textContent=shown+' service plans';
+  }
+  [q,diff,cat].forEach(el=>el.addEventListener('input',apply));apply();
 }
-[q,diff,cat].forEach(el=>el.addEventListener('input',apply));apply();
+document.querySelectorAll('.view').forEach(wire);
+const tabs=document.querySelectorAll('.tabs button');
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.view===id));
+}
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.view);history.replaceState(null,'','#'+b.dataset.view)}));
+show((location.hash||'').slice(1)&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):tabs[0].dataset.view);
 """
 
-FOOTER = """Highlighted rows contain plans that are not in every license (standalone add-on columns, shaded grey, are excluded from this comparison). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus an add-on, calculated as the union of both."""
+FOOTER = """Highlighted rows contain plans that are not in every license (standalone add-on columns, shaded grey, are excluded from this comparison). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus one or more add-ons, calculated as the union of their plans."""
 
 
 TYPE_LABEL = {"added": "Added", "removed": "Removed", "new_sku": "New SKU", "retired_sku": "Retired SKU"}
 
 
-def render(skus, plans, cols, changelog, last_mod):
+def render_view(view, plans, cols, descs):
+    p = []
+    a = p.append
+    cats = list(view["categories"].keys())
+    addon_only = view["addon_only"]
+    all_ids = set().union(*(c["plans"] for c in cols.values())) if cols else set()
+    a(f'<div class="view" id="{view["id"]}"><h2>{E(view["heading"])}</h2>')
+    if view.get("intro"):
+        a(f'<p class="intro">{E(view["intro"])}</p>')
+    a('<div class="controls"><input type="search" class="q" placeholder="Search plan or feature…">')
+    a('<select class="cat"><option value="">All categories</option>' + "".join(f'<option value="{E(c)}">{E(c)}</option>' for c in cats) + "</select>")
+    a('<label><input type="checkbox" class="diff"> Differences only</label><span class="count"></span></div>')
+    a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th>What it includes</th>')
+    for label, c in cols.items():
+        tag = " add" if label in addon_only else ""
+        a(f'<th class="lic{tag}">{E(label)}<small>{len(c["plans"])} plans</small></th>')
+    a("</tr></thead>")
+    span = len(cols) + 2
+    for cat in cats:
+        ids = sorted((i for i in all_ids if view["cat"].get(i) == cat), key=lambda i: plans[i]["friendly"].lower())
+        if not ids:
+            continue
+        a(f'<tbody data-cat="{E(cat)}"><tr class="cat"><td colspan="{span}">{E(cat)}</td></tr>')
+        for i in ids:
+            pl = plans[i]
+            hits = [i in c["plans"] for c in cols.values()]
+            base_hits = [i in c["plans"] for l, c in cols.items() if l not in addon_only]
+            desc = descs.get(pl["name"], "—")
+            klass = "row" if all(base_hits) else "row diff"
+            text = f"{pl['friendly']} {pl['name']} {desc}".lower()
+            a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc">{E(desc)}</td>')
+            a("".join(f'<td class="mark">{"<span class=yes>&#10004;</span>" if h else "<span class=no>&mdash;</span>"}</td>' for h in hits))
+            a("</tr>")
+        a("</tbody>")
+    a("</table></div></div>")
+    return "".join(p)
+
+
+def render(view_list, plans, all_cols, changelog, last_mod):
     now = datetime.now(RIYADH).strftime("%Y-%m-%d %H:%M")
     src = CONFIG["source"]
-    cats = list(CONFIG["categories"].keys())
     descs = CONFIG["descriptions"]
-    addon_only = set(CONFIG.get("addon_only_columns", []))
     p = []
     a = p.append
     a(f"""<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8">
@@ -216,65 +279,44 @@ def render(skus, plans, cols, changelog, last_mod):
     if warnings:
         a('<section><div class="warn"><b>Notes</b><ul>' + "".join(f"<li>{E(w)}</li>" for w in warnings) + "</ul></div></section>")
 
-    # Changes
     a('<section><h2>Recent changes</h2><div class="panel">')
     recent = changelog[:15]
     if not changelog:
         a('<p style="margin:0;color:var(--muted)">No changes recorded yet. The first run is the baseline; changes are logged from the next run on.</p>')
     else:
-        a('<ul class="changes" style="margin:0;padding-inline-start:18px;text-align:left">')
+        a('<ul class="changes" style="margin:0;padding-inline-start:18px">')
         for c in recent:
             a(f"<li><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
         a("</ul>")
         if len(changelog) > len(recent):
-            a(f"<details style='margin-top:10px'><summary>Full history ({len(changelog)})</summary><ul class='changes' style='text-align:left'>")
+            a(f"<details style='margin-top:10px'><summary>Full history ({len(changelog)})</summary><ul class='changes'>")
             for c in changelog[len(recent):]:
                 a(f"<li><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
             a("</ul></details>")
     a("</div></section>")
 
-    # Legend
     a('<section><h2>Abbreviations</h2><div class="legend">')
     for k, v in CONFIG["legend"].items():
         name, _, desc = v.partition(" - ")
         a(f'<div><div class="name"><b>{E(k)}</b> {E(name)}</div><div class="desc">{E(desc)}</div></div>')
     a("</div></section>")
 
-    # Matrix
-    all_ids = set().union(*(c["plans"] for c in cols.values())) if cols else set()
-    a('<section class="matrix"><h2>Security Matrix</h2><div class="controls">')
-    a('<input type="search" id="q" placeholder="Search plan or feature…">')
-    a('<select id="cat"><option value="">All categories</option>' + "".join(f'<option value="{E(c)}">{E(c)}</option>' for c in cats) + "</select>")
-    a('<label><input type="checkbox" id="diff"> Differences only</label><span class="count" id="cnt"></span></div>')
-    a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th>What it includes</th>')
-    for label, c in cols.items():
-        tag = " add" if label in addon_only else ""
-        a(f'<th class="lic{tag}">{E(label)}<small>{len(c["plans"])} security plans</small></th>')
-    a("</tr></thead>")
-    span = len(cols) + 2
-    for cat in cats:
-        ids = sorted((i for i in all_ids if plans[i]["cat"] == cat), key=lambda i: plans[i]["friendly"].lower())
-        if not ids:
-            continue
-        a(f'<tbody data-cat="{E(cat)}"><tr class="cat"><td colspan="{span}">{E(cat)}</td></tr>')
-        for i in ids:
-            pl = plans[i]
-            hits = [i in c["plans"] for c in cols.values()]
-            base_hits = [i in c["plans"] for l, c in cols.items() if l not in addon_only]
-            desc = descs.get(pl["name"], "—")
-            klass = "row" if all(base_hits) else "row diff"
-            text = f"{pl['friendly']} {pl['name']} {desc}".lower()
-            a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc">{E(desc)}</td>')
-            a("".join(f'<td class="mark">{"<span class=yes>&#10004;</span>" if h else "<span class=no>&mdash;</span>"}</td>' for h in hits))
-            a("</tr>")
-        a("</tbody>")
-    a("</table></div></section>")
+    a('<section class="matrix"><div class="tabs">')
+    for v in view_list:
+        a(f'<button type="button" data-view="{v["id"]}">{E(v["title"])}</button>')
+    a("</div>")
+    for v in view_list:
+        a(render_view(v, plans, all_cols[v["id"]], descs))
+    a("</section>")
     a(f"""<footer>{E(FOOTER)}</footer>
 </div><script>{JS}</script></body></html>""")
     return "".join(p)
 
 
 # ----------------------------------------------------------------- main ----
+
+SNAPSHOT_VERSION = 2
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -283,23 +325,37 @@ def main():
 
     rows, last_mod, digest = fetch_csv(args.csv)
     skus, plans = build_index(rows)
-    cols = resolve_columns(skus)
-    if not cols:
-        sys.exit("No columns could be resolved; refusing to publish an empty matrix.")
 
-    prev = json.loads(SNAPSHOT.read_text(encoding="utf-8"))["skus"] if SNAPSHOT.exists() else None
+    view_list = views()
+    all_cols, relevant, tracked = {}, set(), {}
+    for v in view_list:
+        v["cat"] = {pid: c for pid, pl in plans.items() if (c := categorize(v, pl))}
+        relevant |= set(v["cat"])
+        all_cols[v["id"]] = resolve_columns(v, skus, plans)
+        for c in all_cols[v["id"]].values():
+            for m in c["skus"]:
+                tracked[m["id"]] = m
+    if not all_cols["security"]:
+        sys.exit("No security columns could be resolved; refusing to publish an empty matrix.")
+
+    prev = None
+    if SNAPSHOT.exists():
+        snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        if snap.get("version") == SNAPSHOT_VERSION:   # older snapshots tracked fewer plans: re-baseline silently
+            prev = snap["skus"]
     changelog = json.loads(CHANGELOG.read_text(encoding="utf-8")) if CHANGELOG.exists() else []
-    changes = detect_changes(skus, plans, cols, prev)
+    changes = detect_changes(skus, plans, tracked, relevant, prev)
     changelog = (changes + changelog)[:CHANGELOG_KEEP]
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(render(skus, plans, cols, changelog, last_mod), encoding="utf-8")
+    OUT.write_text(render(view_list, plans, all_cols, changelog, last_mod), encoding="utf-8")
     CHANGELOG.write_text(json.dumps(changelog, ensure_ascii=False, indent=1), encoding="utf-8")
-    SNAPSHOT.write_text(json.dumps({"csv_sha256": digest, "last_modified": last_mod,
-                                    "skus": {k: sorted(v["plans"]) for k, v in sorted(skus.items())}},
+    SNAPSHOT.write_text(json.dumps({"version": SNAPSHOT_VERSION, "csv_sha256": digest, "last_modified": last_mod,
+                                    "skus": {k: sorted(tracked_plans(v, relevant)) for k, v in sorted(skus.items())}},
                                    separators=(",", ":")), encoding="utf-8")
-    print(f"Built {OUT} — {len(cols)} columns, {len(changes)} change(s), {len(warnings)} warning(s).")
+    cols_n = sum(len(c) for c in all_cols.values())
+    print(f"Built {OUT} — {len(view_list)} views, {cols_n} columns, {len(changes)} change(s), {len(warnings)} warning(s).")
 
 
 if __name__ == "__main__":
