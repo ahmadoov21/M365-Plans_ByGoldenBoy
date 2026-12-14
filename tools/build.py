@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the M365 Licenses Plans site (docs/index.html) from Microsoft's
+Builds the M365 Plans site (docs/index.html) from Microsoft's
 official licensing reference CSV. Standard library only.
 
   python tools/build.py                 # download from Microsoft, build, update snapshot/changelog
@@ -37,7 +37,7 @@ def fetch_csv(local_path=None):
         url = CONFIG["source"]["csv_url"]
         assert_microsoft(url)
         assert_microsoft(CONFIG["source"]["learn_url"])
-        req = urllib.request.Request(url, headers={"User-Agent": "M365-Licenses-Plans/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "M365-Plans_ByGoldenBoy/1.0"})
         with urllib.request.urlopen(req, timeout=120) as r:
             assert_microsoft(r.geturl())          # also guard against redirects off microsoft.com
             raw, last_mod = r.read(), r.headers.get("Last-Modified", "unknown")

@@ -1,8 +1,8 @@
-# M365 Licenses Plans
+# M365 Plans
 
 Security comparison between Microsoft 365 licenses and add-ons, rebuilt every day at 07:00 Riyadh time.
 
-**Live site:** https://ahmadoov21.github.io/M365-Licenses-Plans/
+**Live site:** https://ahmadoov21.github.io/M365-Plans_ByGoldenBoy/
 
 **Source:** Microsoft's official licensing CSV, published with the Microsoft Learn article
 *Product names and service plan identifiers for licensing*. The build refuses any non-`microsoft.com` source, including redirects.

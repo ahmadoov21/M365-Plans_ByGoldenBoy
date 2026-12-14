@@ -1,4 +1,4 @@
-name: Daily update - M365 Licenses Plans
+name: Daily update - M365 Plans
 
 on:
   schedule:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: m365-licenses-plans-update
+  group: m365-plans-update
   cancel-in-progress: false
 
 jobs:
