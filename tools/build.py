@@ -90,7 +90,7 @@ def resolve_columns(skus):
         if not all(members):
             missing = [re.sub(r"[\^$()?]", "", s[3:]) if s.startswith("re:") else s
                        for s, m in zip(selectors, members) if not m]
-            warnings.append(f"العمود '{label}' مخفي: Microsoft لسا ما نشرت {', '.join(missing)} بالـ CSV الرسمي. رح يطلع لحالو أول ما تنشره.")
+            warnings.append(f"Column '{label}' is hidden: Microsoft has not yet published {', '.join(missing)} in the official CSV. It will appear automatically once published.")
             continue
         plans = set().union(*(m["plans"] for m in members))
         cols[label] = {"skus": members, "plans": plans}
@@ -160,7 +160,7 @@ thead th small{display:block;font-weight:400;opacity:.7;font-size:11px}
 td.plan{direction:ltr;text-align:left;min-width:230px}
 td.plan b{display:block}
 td.plan code{color:var(--muted);font-size:11px}
-td.desc{min-width:320px;max-width:430px;text-align:right;line-height:1.7}
+td.desc{min-width:320px;max-width:430px;line-height:1.6}
 .matrix{text-align:left}.matrix th{text-align:left}th.ar-h{text-align:right}
 .legend .en{font-size:13px}.legend .ar{color:var(--muted);font-size:13px;margin-top:3px}
 bdi{unicode-bidi:isolate}
@@ -204,11 +204,10 @@ def mixed(text):
     return "".join(out)
 
 
-FOOTER = """الصفوف المظللة فيها plans مش موجودة بكل الرخص (أعمدة الـ add-on لحالها، الرمادية، ما بتنحسب بالمقارنة). المقارنة على مستوى الـ service plan حسب بيانات Microsoft الرسمية، والـ SKUs اللي Microsoft ما نشرتها بالـ CSV لسا ما بتبين هون.
-الأعمدة اللي فيها "+" هي رخصة أساسية مع add-on، ومحسوبة كاتحاد الـ plans تبع الاتنين."""
+FOOTER = """Highlighted rows contain plans that are not in every license (standalone add-on columns, shaded grey, are excluded from this comparison). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus an add-on, calculated as the union of both."""
 
 
-TYPE_LABEL = {"added": "انضاف", "removed": "انشال", "new_sku": "SKU جديدة", "retired_sku": "SKU انشالت"}
+TYPE_LABEL = {"added": "Added", "removed": "Removed", "new_sku": "New SKU", "retired_sku": "Retired SKU"}
 
 
 def render(skus, plans, cols, changelog, last_mod):
@@ -219,51 +218,51 @@ def render(skus, plans, cols, changelog, last_mod):
     addon_only = set(CONFIG.get("addon_only_columns", []))
     p = []
     a = p.append
-    a(f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+    a(f"""<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M365 Security</title><style>{CSS}</style></head><body><div class="wrap">
-<header dir="ltr" style="text-align:left"><h1>M365 Security</h1>
+<header><h1>M365 Security</h1>
 <p>Security Comparison Between Licenses and Add-ons</p></header>
 <div class="meta">
-<span class="chip">المصدر: <a href="{E(src['learn_url'])}" target="_blank" rel="noopener">Microsoft Learn — Product names and service plan identifiers for licensing</a></span>
-<span class="chip">آخر تعديل من Microsoft: <b dir="ltr">{E(last_mod)}</b></span>
-<span class="chip">آخر فحص: <b dir="ltr">{now}</b> (توقيت الرياض)</span>
+<span class="chip">Source: <a href="{E(src['learn_url'])}" target="_blank" rel="noopener">Microsoft Learn — Product names and service plan identifiers for licensing</a></span>
+<span class="chip">Last modified by Microsoft: <b>{E(last_mod)}</b></span>
+<span class="chip">Last checked: <b>{now}</b> (Riyadh time, UTC+3)</span>
 </div>""")
 
     if warnings:
-        a('<section><div class="warn"><b>ملاحظات</b><ul>' + "".join(f"<li>{mixed(w)}</li>" for w in warnings) + "</ul></div></section>")
+        a('<section><div class="warn"><b>Notes</b><ul>' + "".join(f"<li>{E(w)}</li>" for w in warnings) + "</ul></div></section>")
 
     # Changes
-    a('<section><h2>آخر التغييرات</h2><div class="panel">')
+    a('<section><h2>Recent changes</h2><div class="panel">')
     recent = changelog[:15]
     if not changelog:
-        a('<p style="margin:0;color:var(--muted)">ما في تغييرات مسجلة لهلق. أول تشغيل بيكون baseline، والتغييرات بتنسجل من بعده.</p>')
+        a('<p style="margin:0;color:var(--muted)">No changes recorded yet. The first run is the baseline; changes are logged from the next run on.</p>')
     else:
         a('<ul class="changes" dir="ltr" style="margin:0;padding-inline-start:18px;text-align:left">')
         for c in recent:
-            a(f"<li dir='ltr'><span class='tag t-{c['type']}' dir='rtl'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
+            a(f"<li dir='ltr'><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
         a("</ul>")
         if len(changelog) > len(recent):
-            a(f"<details style='margin-top:10px'><summary>السجل الكامل ({len(changelog)})</summary><ul class='changes' dir='ltr' style='text-align:left'>")
+            a(f"<details style='margin-top:10px'><summary>Full history ({len(changelog)})</summary><ul class='changes' dir='ltr' style='text-align:left'>")
             for c in changelog[len(recent):]:
-                a(f"<li dir='ltr'><span class='tag t-{c['type']}' dir='rtl'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
+                a(f"<li dir='ltr'><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
             a("</ul></details>")
     a("</div></section>")
 
     # Legend
-    a('<section><h2>الاختصارات</h2><div class="legend">')
+    a('<section><h2>Abbreviations</h2><div class="legend">')
     for k, v in CONFIG["legend"].items():
         name, _, ar = v.partition(" - ")
-        a(f'<div><div class="en" dir="ltr"><b>{E(k)}</b> {E(name)}</div><div class="ar" dir="rtl">{mixed(ar)}</div></div>')
+        a(f'<div><div class="en" dir="ltr"><b>{E(k)}</b> {E(name)}</div><div class="ar">{E(ar)}</div></div>')
     a("</div></section>")
 
     # Matrix
     all_ids = set().union(*(c["plans"] for c in cols.values())) if cols else set()
     a('<section class="matrix" dir="ltr"><h2>Security Matrix</h2><div class="controls">')
-    a('<input type="search" id="q" dir="auto" placeholder="Search plan / feature — دوّر…">')
+    a('<input type="search" id="q" dir="auto" placeholder="Search plan or feature…">')
     a('<select id="cat"><option value="">All categories</option>' + "".join(f'<option value="{E(c)}">{E(c)}</option>' for c in cats) + "</select>")
-    a('<label><input type="checkbox" id="diff"> Differences only <span dir="rtl">(الفروقات بس)</span></label><span class="count" id="cnt"></span></div>')
-    a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th class="ar-h" dir="rtl">شو بتشمل</th>')
+    a('<label><input type="checkbox" id="diff"> Differences only</label><span class="count" id="cnt"></span></div>')
+    a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th>What it includes</th>')
     for label, c in cols.items():
         tag = " add" if label in addon_only else ""
         a(f'<th class="lic{tag}" dir="ltr">{E(label)}<small>{len(c["plans"])} security plans</small></th>')
@@ -281,12 +280,12 @@ def render(skus, plans, cols, changelog, last_mod):
             desc = descs.get(pl["name"], "—")
             klass = "row" if all(base_hits) else "row diff"
             text = f"{pl['friendly']} {pl['name']} {desc}".lower()
-            a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc" dir="rtl">{mixed(desc)}</td>')
+            a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc">{E(desc)}</td>')
             a("".join(f'<td class="mark">{"<span class=yes>&#10004;</span>" if h else "<span class=no>&mdash;</span>"}</td>' for h in hits))
             a("</tr>")
         a("</tbody>")
     a("</table></div></section>")
-    a(f"""<footer>{mixed(FOOTER)}</footer>
+    a(f"""<footer>{E(FOOTER)}</footer>
 </div><script>{JS}</script></body></html>""")
     return "".join(p)
 

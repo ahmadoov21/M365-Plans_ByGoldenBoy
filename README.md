@@ -1,30 +1,28 @@
-# M365 Security Licensing Matrix
+# M365 Security
 
-موقع بيعرض الفروقات الأمنية بين رخص Microsoft 365 والإضافات تبعها، وبيتحدث كل يوم الساعة 7 الصبح بتوقيت الرياض.
+Security comparison between Microsoft 365 licenses and add-ons, rebuilt every day at 07:00 Riyadh time.
 
-**المصدر:** الـ CSV الرسمي اللي Microsoft بتنشره مع مقال Microsoft Learn
-*Product names and service plan identifiers for licensing*.
-السكربت بيرفض أي رابط مش على `microsoft.com`، حتى لو صار redirect.
+**Live site:** https://ahmadoov21.github.io/m365-security-matrix/
 
-## التشغيل
-1. اعمل repo جديد على GitHub وارفع عليه كل الملفات اللي هون.
-2. من **Settings → Pages**، اختار **Source: Deploy from a branch**، وبعدها **Branch: main** والمجلد **/docs**.
-3. من **Actions**، شغّل **Daily update - M365 Security Matrix** بزر **Run workflow** مرة وحدة.
-4. بعد دقيقة الموقع بيصير شغال على `https://<username>.github.io/<repo>/`.
+**Source:** Microsoft's official licensing CSV, published with the Microsoft Learn article
+*Product names and service plan identifiers for licensing*. The build refuses any non-`microsoft.com` source, including redirects.
 
-أول تشغيل بيكون baseline. من التشغيل اللي بعده بتبلش التغييرات تنسجل بقسم "آخر التغييرات".
+## How it works
+- `.github/workflows/update.yml` runs daily (and on changes to `tools/`, `config/` or the workflow), runs `tools/build.py`, and commits `docs/` and `data/`.
+- GitHub Pages serves `docs/` from `main`.
+- `data/snapshot.json` stores each SKU's security plans; `data/changelog.json` records what changed between runs.
 
-## التعديل
-كل الإعدادات موجودة بـ `config/config.json`:
-- `columns`: الرخص والإضافات اللي بتطلع كأعمدة. اكتب الـ String_Id، أو `re:<regex>` على اسم المنتج.
-- `categories`: الفئات الأمنية، والـ regex اللي بيصنّف كل service plan.
-- `descriptions`: شرح كل service plan، يعني "شو بتشمل".
-- `legend`: الاختصارات.
+## Configuration (`config/config.json`)
+- `columns`: licenses / add-on bundles shown as columns. Use a String_Id, or `re:<regex>` on the product name.
+- `addon_only_columns`: standalone add-on columns excluded from the "Differences only" comparison.
+- `categories`: security categories and the regex that classifies each service plan.
+- `descriptions`: "What it includes" text per service plan.
+- `legend`: abbreviations.
 
-إذا عمود ما لقى الـ SKU تبعه بالـ CSV، بيطلع تحذير فوق بالموقع وما بيوقف التحديث.
+If a column's SKU isn't in Microsoft's CSV yet, the site shows a note and keeps building.
 
-## تجربة محلية
+## Local run
 ```bash
-python tools/build.py                  # بيحمّل من Microsoft
-python tools/build.py --csv local.csv  # من نسخة محلية
+python tools/build.py                  # download from Microsoft
+python tools/build.py --csv local.csv  # build from a local copy
 ```
