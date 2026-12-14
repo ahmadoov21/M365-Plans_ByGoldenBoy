@@ -1,0 +1,1832 @@
+{
+ "last_modified": "Wed, 19 Aug 2026 20:25:33 GMT",
+ "skus": {
+  "CDSAICAPACITY": {
+   "name": "AI Builder Capacity add-on",
+   "plans": [
+    [
+     "CDSAICAPACITY",
+     "AI Builder capacity add-on"
+    ],
+    [
+     "EXCHANGE_S_FOUNDATION",
+     "Exchange Foundation"
+    ]
+   ]
+  },
+  "MESSAGING_GCC_TEST": {
+   "name": "Digital Messaging for GCC Test SKU",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING_GOV",
+     "Power Virtual Agents for Digital Messaging for Gov"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_CHAT_GOV",
+     "Power Virtual Agents for Chat for Gov"
+    ]
+   ]
+  },
+  "SOCIAL_ENGAGEMENT_APP_USER": {
+   "name": "Dynamics 365 AI for Market Insights (Preview)",
+   "plans": [
+    [
+     "EXCHANGE_S_FOUNDATION",
+     "Exchange Foundation"
+    ],
+    [
+     "SOCIAL_ENGAGEMENT_APP_USER",
+     "Dynamics 365 AI for Market Insights - Free"
+    ]
+   ]
+  },
+  "DYNAMICS_365_CONTACT_CENTER": {
+   "name": "Dynamics 365 Contact Center",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+     "Power Virtual Agents for Customer Service Voice"
+    ]
+   ]
+  },
+  "DYNAMICS_365_CONTACT_CENTER_ADD_ON_FOR_CUSTOMER_SERVICE_ENTERPRISE": {
+   "name": "Dynamics 365 Contact Center Add-on for Customer Service Enterprise",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+     "Power Virtual Agents for Customer Service Voice"
+    ]
+   ]
+  },
+  "DYNAMICS_365_CONTACT_CENTER_VOICE": {
+   "name": "Dynamics 365 Contact Center Voice",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+     "Power Virtual Agents for Customer Service Voice"
+    ]
+   ]
+  },
+  "DYNAMICS_365_CONTACT_CENTER_VOICE_ADD_ON_FOR_CUSTOMER_SERVICE_ENTERPRISE": {
+   "name": "Dynamics 365 Contact Center Voice Add-on for Customer Service Enterprise",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+     "Power Virtual Agents for Customer Service Voice"
+    ]
+   ]
+  },
+  "DYN365_CS_OC_MESSAGING_VOICE_GOV": {
+   "name": "Dynamics 365 Customer Service Digital Messaging and Voice Add-in for Government",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE_GOV",
+     "Power Virtual Agents for Customer Service Voice for Government"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING_GOV",
+     "Power Virtual Agents for Digital Messaging for Gov"
+    ]
+   ]
+  },
+  "DYN365_CS_OC_MESSAGING_VOICE_GOV_TEST": {
+   "name": "Dynamics 365 Customer Service Digital Messaging and Voice Add-in for Government for Test",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE_GOV",
+     "Power Virtual Agents for Customer Service Voice for Government"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING_GOV",
+     "Power Virtual Agents for Digital Messaging for Gov"
+    ]
+   ]
+  },
+  "Dynamics_365_Customer_Service_Digital_Messaging_Partner_Sandbox": {
+   "name": "Dynamics 365 Customer Service Digital Messaging Partner Sandbox",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING",
+     "Power Virtual Agents for Digital Messaging"
+    ]
+   ]
+  },
+  "Dynamics_365_Customer_Service_Enterprise_admin_trial": {
+   "name": "Dynamics 365 Customer Service Enterprise Admin",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING",
+     "Power Virtual Agents for Digital Messaging"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+     "Power Virtual Agents for Customer Service Voice"
+    ]
+   ]
+  },
+  "Dynamics_365_Customer_Service_Enterprise_viral_trial": {
+   "name": "Dynamics 365 Customer Service Enterprise Viral Trial",
+   "plans": [
+    [
+     "CCIBOTS_PRIVPREV_VIRAL",
+     "Dynamics 365 AI for Customer Service Virtual Agents Viral"
+    ]
+   ]
+  },
+  "DYN365_AI_SERVICE_INSIGHTS": {
+   "name": "Dynamics 365 Customer Service Insights Trial",
+   "plans": [
+    [
+     "DYN365_AI_SERVICE_INSIGHTS",
+     "Dynamics 365 AI for Customer Service Trial"
+    ]
+   ]
+  },
+  "DYN365_CS_VOICE": {
+   "name": "Dynamics 365 Customer Service Voice Channel Add-in",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+     "Power Virtual Agents for Customer Service Voice"
+    ]
+   ]
+  },
+  "DYN365_FINANCE_ATTACH_ISVEMB_PROJOPS": {
+   "name": "Dynamics 365 Finance Attach to Qualifying Base Offer Embedded with Project Management & Accounting",
+   "plans": [
+    [
+     "CDS_AI_Capacity_FI",
+     "AI Builder Capacity Add-on"
+    ]
+   ]
+  },
+  "DYN365_CS_CHAT": {
+   "name": "Dynamics 365 for Customer Service Chat",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_CHAT",
+     "Power Virtual Agents for Chat"
+    ]
+   ]
+  },
+  "DYN365_CS_CHAT_GOV": {
+   "name": "Dynamics 365 for Customer Service Chat for Government",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_CHAT_GOV",
+     "Power Virtual Agents for Chat for Gov"
+    ]
+   ]
+  },
+  "DYN365_CS_MESSAGING_GOV": {
+   "name": "Dynamics 365 for Customer Service Digital Messaging add-on for Government",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING_GOV",
+     "Power Virtual Agents for Digital Messaging for Gov"
+    ]
+   ]
+  },
+  "DYN365_FINANCE_ATTACH": {
+   "name": "Dynamics 365 for Finance Attach to Qualifying Dynamics 365 Base Offer",
+   "plans": [
+    [
+     "CDS_AI_Capacity_FI",
+     "AI Builder Capacity Add-on"
+    ]
+   ]
+  },
+  "Dynamics_365_Multi_app_": {
+   "name": "Dynamics 365 Multi-app",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING",
+     "Power Virtual Agents for Digital Messaging"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+     "Power Virtual Agents for Customer Service Voice"
+    ]
+   ]
+  },
+  "DYN365_SALES_PREMIUM": {
+   "name": "Dynamics 365 Sales Premium",
+   "plans": [
+    [
+     "DYN365_SALES_INSIGHTS",
+     "Dynamics 365 AI for Sales (Embedded)"
+    ]
+   ]
+  },
+  "M365EDU_A3_FACULTY": {
+   "name": "Microsoft 365 A3 for Faculty",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "M365EDU_A3_STUDENT": {
+   "name": "Microsoft 365 A3 for Students",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "M365EDU_A5_FACULTY": {
+   "name": "Microsoft 365 A5 for faculty",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "M365EDU_A5_STUDENT": {
+   "name": "Microsoft 365 A5 for Students",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_Business_Basic_(no Teams)": {
+   "name": "Microsoft 365 Business Basic (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_Business_Basic_EEA_(no_Teams)": {
+   "name": "Microsoft 365 Business Basic EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "SPB": {
+   "name": "Microsoft 365 Business Premium",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "Microsoft_365_ Business_ Premium_(no Teams)": {
+   "name": "Microsoft 365 Business Premium (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_Business_Premium_Donation_(Non_Profit_Pricing)": {
+   "name": "Microsoft 365 Business Premium Donation",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Office_365_w/o_Teams_Bundle_Business_Premium": {
+   "name": "Microsoft 365 Business Premium EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "O365_BUSINESS_PREMIUM": {
+   "name": "Microsoft 365 Business Standard",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "MICROSOFT_365_BUSINESS_STANDARD_NO_TEAMS": {
+   "name": "Microsoft 365 Business Standard (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Office_365_w/o_Teams_Bundle_Business_Standard": {
+   "name": "Microsoft 365 Business Standard EEA (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_Business_Standard_EEA_(no_Teams)": {
+   "name": "Microsoft 365 Business Standard EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_Copilot_EDU": {
+   "name": "Microsoft 365 Copilot (Education Faculty)",
+   "plans": [
+    [
+     "M365_COPILOT_CONNECTORS",
+     "Power Platform Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "M365_COPILOT_APPS",
+     "Microsoft 365 Copilot in Productivity Apps"
+    ],
+    [
+     "M365_COPILOT_TEAMS",
+     "Microsoft 365 Copilot in Microsoft Teams"
+    ],
+    [
+     "M365_COPILOT_SHAREPOINT",
+     "Microsoft 365 Copilot for SharePoint"
+    ],
+    [
+     "M365_COPILOT_INTELLIGENT_SEARCH",
+     "Intelligent Search"
+    ],
+    [
+     "M365_COPILOT_BUSINESS_CHAT",
+     "Microsoft Copilot with Graph-grounded chat"
+    ],
+    [
+     "COPILOT_STUDIO_IN_COPILOT_FOR_M365",
+     "Copilot Studio in Copilot for M365"
+    ],
+    [
+     "GRAPH_CONNECTORS_COPILOT",
+     "Graph Connectors in Microsoft 365 Copilot"
+    ]
+   ]
+  },
+  "Microsoft_Copilot_for_Finance_trial": {
+   "name": "Microsoft 365 Copilot for Finance (Preview)",
+   "plans": [
+    [
+     "CDS_Copilot_for_Finance_Trial",
+     "Dataverse for Copilot for Finance Trial"
+    ],
+    [
+     "FLOW_Copilot_for_Finance_Trial",
+     "Power Automate for Copilot for Finance Trial"
+    ],
+    [
+     "COPILOT_STUDIO_IN_COPILOT_FOR_M365",
+     "Copilot Studio in Copilot for M365"
+    ],
+    [
+     "financecopilot_trial",
+     "Copilot for Finance Trial"
+    ]
+   ]
+  },
+  "Microsoft_Copilot_for_Sales": {
+   "name": "Microsoft 365 Copilot for Sales",
+   "plans": [
+    [
+     "Microsoft_Copilot_for_Sales",
+     "Microsoft Copilot for Sales"
+    ],
+    [
+     "M365_COPILOT_APPS",
+     "Microsoft 365 Copilot in Productivity Apps"
+    ],
+    [
+     "M365_COPILOT_TEAMS",
+     "Microsoft 365 Copilot in Microsoft Teams"
+    ],
+    [
+     "M365_COPILOT_CONNECTORS",
+     "Power Platform Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "M365_COPILOT_INTELLIGENT_SEARCH",
+     "Intelligent Search"
+    ],
+    [
+     "GRAPH_CONNECTORS_COPILOT",
+     "Graph Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "COPILOT_STUDIO_IN_COPILOT_FOR_M365",
+     "Copilot Studio in Copilot for M365"
+    ],
+    [
+     "Microsoft_Copilot_for_Sales_PowerAutomate",
+     "Microsoft Copilot for Sales with Power Automate"
+    ],
+    [
+     "M365_COPILOT_BUSINESS_CHAT",
+     "Microsoft Copilot with Graph-grounded chat"
+    ],
+    [
+     "WORKPLACE_ANALYTICS_INSIGHTS_BACKEND",
+     "Microsoft Viva Insights Backend"
+    ],
+    [
+     "M365_COPILOT_SHAREPOINT",
+     "Microsoft 365 Copilot for SharePoint"
+    ],
+    [
+     "WORKPLACE_ANALYTICS_INSIGHTS_USER",
+     "Microsoft Viva Insights"
+    ],
+    [
+     "WORKPLACE_ANALYTICS_INSIGHTS_BACKEND",
+     "Microsoft Viva Insights Backend"
+    ],
+    [
+     "Microsoft_Copilot_for_Sales",
+     "Microsoft Copilot for Sales"
+    ],
+    [
+     "M365_COPILOT_TEAMS",
+     "Microsoft 365 Copilot in Microsoft Teams"
+    ],
+    [
+     "M365_COPILOT_SHAREPOINT",
+     "Microsoft 365 Copilot for SharePoint"
+    ],
+    [
+     "M365_COPILOT_INTELLIGENT_SEARCH",
+     "Intelligent Search"
+    ],
+    [
+     "GRAPH_CONNECTORS_COPILOT",
+     "Graph Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "M365_COPILOT_APPS",
+     "Microsoft 365 Copilot in Productivity Apps"
+    ],
+    [
+     "Microsoft_Copilot_for_Sales_PowerAutomate",
+     "Microsoft Copilot for Sales with Power Automate"
+    ],
+    [
+     "M365_COPILOT_BUSINESS_CHAT",
+     "Microsoft Copilot with Graph-grounded chat"
+    ],
+    [
+     "M365_COPILOT_CONNECTORS",
+     "Power Platform Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "WORKPLACE_ANALYTICS_INSIGHTS_USER",
+     "Microsoft Viva Insights"
+    ],
+    [
+     "COPILOT_STUDIO_IN_COPILOT_FOR_M365",
+     "Copilot Studio in Copilot for M365"
+    ]
+   ]
+  },
+  "SPE_E3": {
+   "name": "Microsoft 365 E3",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "SPE_E3_RPA1": {
+   "name": "Microsoft 365 E3 - Unattended License",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_E3": {
+   "name": "Microsoft 365 E3 (500 seats min)_HUB",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "Microsoft_365_E3_(no_Teams)": {
+   "name": "Microsoft 365 E3 (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "O365_w/o\u00a0Teams\u00a0Bundle_M3": {
+   "name": "Microsoft 365 E3 EEA (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_E3_EEA_(no_Teams)_Unattended_License": {
+   "name": "Microsoft 365 E3 EEA (no Teams) - Unattended License",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "O365_w/o Teams Bundle_M3_(500_seats_min)_HUB": {
+   "name": "Microsoft 365 E3 EEA (no Teams) (500 seats min)_HUB",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_E3_Extra_Features": {
+   "name": "Microsoft 365 E3 Extra Features",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "SPE_E5": {
+   "name": "Microsoft 365 E5",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "Microsoft_365_E5": {
+   "name": "Microsoft 365 E5 (500 seats min)_HUB",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "Microsoft_365_E5_(no_Teams)": {
+   "name": "Microsoft 365 E5 (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "DEVELOPERPACK_E5": {
+   "name": "Microsoft 365 E5 Developer (without Windows and Audio Conferencing)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "O365_w/o_Teams_Bundle_M5": {
+   "name": "Microsoft 365 E5 EEA (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "O365_w/o_Teams_Bundle_M5_(500_seats_min)_HUB": {
+   "name": "Microsoft 365 E5 EEA (no Teams) (500 seats min)_HUB",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_E5_EEA_(no_Teams)_with_Calling_Minutes": {
+   "name": "Microsoft 365 E5 EEA (no Teams) with Calling Minutes",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_E5_EEA_(no_Teams)_without_Audio_Conferencing": {
+   "name": "Microsoft 365 E5 EEA (no Teams) without Audio Conferencing",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Microsoft_365_E5_EEA_(no_Teams)_without_Audio_Conferencing_(500_seats_min)_HUB": {
+   "name": "Microsoft 365 E5 EEA (no Teams) without Audio Conferencing (500 seats min)_HUB",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "M365_E5_SUITE_COMPONENTS": {
+   "name": "Microsoft 365 E5 Suite features",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "SPE_E5_CALLINGMINUTES": {
+   "name": "Microsoft 365 E5 with Calling Minutes",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "SPE_E5_NOPSTNCONF": {
+   "name": "Microsoft 365 E5 without Audio Conferencing",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "Microsoft_365_E5_without_Audio_Conferencing": {
+   "name": "Microsoft 365 E5 without Audio Conferencing (500 seats min)_HUB",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "SPE_F1": {
+   "name": "Microsoft 365 F3",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_F1",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "Microsoft_365_F3_EEA_(no_Teams)": {
+   "name": "Microsoft 365 F3 EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_F1",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "M365_Copilot": {
+   "name": "Microsoft Copilot for Microsoft 365",
+   "plans": [
+    [
+     "M365_COPILOT_BUSINESS_CHAT",
+     "Microsoft Copilot with Graph-grounded chat"
+    ],
+    [
+     "M365_COPILOT_INTELLIGENT_SEARCH",
+     "Intelligent Search"
+    ],
+    [
+     "M365_COPILOT_TEAMS",
+     "Microsoft 365 Copilot in Microsoft Teams"
+    ],
+    [
+     "M365_COPILOT_APPS",
+     "Microsoft 365 Copilot in Productivity Apps"
+    ],
+    [
+     "M365_COPILOT_CONNECTORS",
+     "Power Platform Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "GRAPH_CONNECTORS_COPILOT",
+     "Graph Connectors in Microsoft 365 Copilot"
+    ]
+   ]
+  },
+  "Microsoft_365_Copilot": {
+   "name": "Microsoft Copilot for Microsoft 365",
+   "plans": [
+    [
+     "GRAPH_CONNECTORS_COPILOT",
+     "Graph Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "M365_COPILOT_INTELLIGENT_SEARCH",
+     "Intelligent Search"
+    ],
+    [
+     "M365_COPILOT_BUSINESS_CHAT",
+     "Microsoft 365 Chat"
+    ],
+    [
+     "M365_COPILOT_TEAMS",
+     "Microsoft 365 Copilot in Microsoft Teams"
+    ],
+    [
+     "M365_COPILOT_CONNECTORS",
+     "Power Platform Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "M365_COPILOT_APPS",
+     "Microsoft 365 Copilot in Productivity Apps"
+    ]
+   ]
+  },
+  "Power_Virtual_Agents": {
+   "name": "Microsoft Copilot Studio",
+   "plans": [
+    [
+     "VIRTUAL_AGENT_BASE_MESSAGES",
+     "Microsoft Copilot Studio \u2013 Messages"
+    ],
+    [
+     "CDS_VIRTUAL_AGENT_BASE_MESSAGES",
+     "Dataverse for Microsoft Copilot Studio"
+    ],
+    [
+     "FLOW_VIRTUAL_AGENT_BASE_MESSAGES",
+     "Power Automate for Microsoft Copilot Studio"
+    ]
+   ]
+  },
+  "Power_Virtual_Agents_for_GCC_GCC": {
+   "name": "Microsoft Copilot Studio for GCC",
+   "plans": [
+    [
+     "CDS_VIRTUAL_AGENT_BASE_MESSAGES",
+     "Dataverse for Microsoft Copilot Studio"
+    ],
+    [
+     "VIRTUAL_AGENT_BASE_MESSAGES",
+     "Microsoft Copilot Studio \u2013 Messages"
+    ],
+    [
+     "FLOW_VIRTUAL_AGENT_BASE_MESSAGES",
+     "Power Automate for Microsoft Copilot Studio"
+    ]
+   ]
+  },
+  "VIRTUAL_AGENT_USL": {
+   "name": "Microsoft Copilot Studio User License",
+   "plans": [
+    [
+     "CDS_VIRTUAL_AGENT_USL",
+     "Common Data Service"
+    ],
+    [
+     "FLOW_VIRTUAL_AGENT_USL",
+     "Power Automate for Virtual Agent"
+    ],
+    [
+     "VIRTUAL_AGENT_USL",
+     "Virtual Agent"
+    ],
+    [
+     "FLOW_VIRTUAL_AGENT_USL",
+     "Power Automate for Virtual Agent"
+    ],
+    [
+     "VIRTUAL_AGENT_USL",
+     "Virtual Agent"
+    ],
+    [
+     "CDS_VIRTUAL_AGENT_USL",
+     "Common Data Service"
+    ]
+   ]
+  },
+  "VIRTUAL_AGENT_USL_GCC": {
+   "name": "Microsoft Copilot Studio User License for GCC",
+   "plans": [
+    [
+     "Virtual_Agent_Usl_Gov",
+     "Virtual Agent for GCC"
+    ],
+    [
+     "Power_Virtual_Agent_Usl_GCC",
+     "Power Virtual Agent USL for GCC"
+    ],
+    [
+     "FLOW_Virtual_Agent_Base_Gov",
+     "Power Automate for Virtual Agent for GCC"
+    ],
+    [
+     "Flow_Virtual_Agent_Usl_Gov",
+     "Flow for Virtual Agent for GCC"
+    ],
+    [
+     "CDS_Virtual_Agent_Usl_Gov",
+     "Dataverse for Virtual Agent USL for GCC"
+    ],
+    [
+     "CDS_Virtual_Agent_Usl_GCC",
+     "Dataverse for Virtual Agent USL for GCC"
+    ],
+    [
+     "Flow_Virtual_Agent_Usl_Gov",
+     "Flow for Virtual Agent for GCC"
+    ],
+    [
+     "FLOW_Virtual_Agent_Base_Gov",
+     "Power Automate for Virtual Agent for GCC"
+    ],
+    [
+     "Power_Virtual_Agent_Usl_GCC",
+     "Power Virtual Agent USL for GCC"
+    ],
+    [
+     "CDS_Virtual_Agent_Usl_GCC",
+     "Dataverse for Virtual Agent USL for GCC"
+    ]
+   ]
+  },
+  "VIRTUAL_AGENT_USL_AR_USGOV_GCCHIGH": {
+   "name": "Microsoft Copilot Studio User License for GCC High_USGOV_GCCHIGH",
+   "plans": [
+    [
+     "CDS_VIRTUAL_AGENT_USL",
+     "Common Data Service"
+    ],
+    [
+     "Flow_Virtual_Agent_Usl_Gov_High",
+     "Flow for Virtual Agent for GCC High"
+    ],
+    [
+     "Power_Virtual_Agent_Usl_GCC_High",
+     "Power Virtual Agent USL for GCC High"
+    ],
+    [
+     "Virtual_Agent_Usl_Gov_High",
+     "Virtual Agent for GCC High"
+    ],
+    [
+     "FLOW_Virtual_Agent_Base_Gov_High",
+     "Flow for Virtual Agent for GCC High"
+    ]
+   ]
+  },
+  "CCIBOTS_PRIVPREV_VIRAL": {
+   "name": "Microsoft Copilot Studio Viral Trial",
+   "plans": [
+    [
+     "FLOW_CCI_BOTS",
+     "FLOW_CCI_BOTS"
+    ],
+    [
+     "DYN365_CDS_CCI_BOTS",
+     "DYN365_CDS_CCI_BOTS"
+    ],
+    [
+     "CCIBOTS_PRIVPREV_VIRAL",
+     "CCIBOTS_PRIVPREV_VIRAL"
+    ],
+    [
+     "FLOW_CCI_BOTS",
+     "Flow for CCI Bots"
+    ],
+    [
+     "CCIBOTS_PRIVPREV_VIRAL",
+     "Dynamics 365 AI for Customer Service Virtual Agents Viral"
+    ],
+    [
+     "DYN365_CDS_CCI_BOTS",
+     "Common Data Service for CCI Bots"
+    ]
+   ]
+  },
+  "Power_Virtual_Agents_USGOV_GCCHIGH": {
+   "name": "Microsoft Copilot Studio_USGOV_GCCHIGH",
+   "plans": [
+    [
+     "VIRTUAL_AGENT_BASE_MESSAGES",
+     "VIRTUAL_AGENT_BASE_MESSAGES"
+    ],
+    [
+     "CDS_VIRTUAL_AGENT_BASE_MESSAGES",
+     "CDS_VIRTUAL_AGENT_BASE_MESSAGES"
+    ],
+    [
+     "FLOW_VIRTUAL_AGENT_BASE_MESSAGES",
+     "FLOW_VIRTUAL_AGENT_BASE_MESSAGES"
+    ]
+   ]
+  },
+  "Microsoft_Viva_Sales": {
+   "name": "Microsoft Sales Copilot",
+   "plans": [
+    [
+     "Microsoft_Viva_Sales_PremiumTrial",
+     "Microsoft Sales Copilot Premium & Trial"
+    ],
+    [
+     "Microsoft_Viva_Sales_PowerAutomate",
+     "Microsoft Sales Copilot Premium with Power Automate"
+    ]
+   ]
+  },
+  "TEAMS_COMMERCIAL_TRIAL": {
+   "name": "Microsoft Teams Commercial Cloud",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "Power Virtual Agents for Office 365 P1"
+    ]
+   ]
+  },
+  "TEAMS_EXPLORATORY": {
+   "name": "Microsoft Teams Exploratory",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "POWER VIRTUAL AGENTS FOR OFFICE 365 P1"
+    ]
+   ]
+  },
+  "Microsoft_Teams_Exploratory_Dept": {
+   "name": "Microsoft Teams Exploratory Dept",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "STANDARDWOFFPACK_FACULTY": {
+   "name": "Office 365 A1 for faculty",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "STANDARDWOFFPACK_STUDENT": {
+   "name": "Office 365 A1 for students",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "ENTERPRISEPACKPLUS_FACULTY": {
+   "name": "Office 365 A3 for faculty",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365 P2"
+    ]
+   ]
+  },
+  "ENTERPRISEPACKPLUS_STUDENT": {
+   "name": "Office 365 A3 for students",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365 P2"
+    ]
+   ]
+  },
+  "ENTERPRISEPREMIUM_FACULTY": {
+   "name": "Office 365 A5 for faculty",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "ENTERPRISEPREMIUM_STUDENT": {
+   "name": "Office 365 A5 for students",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "STANDARDPACK": {
+   "name": "Office 365 E1",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ]
+   ]
+  },
+  "Office_365_E1_(no_Teams)": {
+   "name": "Office 365 E1 (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Office_365_w/o_Teams_Bundle_E1": {
+   "name": "Office 365 E1 EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P1",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "ENTERPRISEPACK": {
+   "name": "Office 365 E3",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Office_365_E3_(no_Teams)": {
+   "name": "Office 365 E3 (no Teams)",
+   "plans": [
+    [
+     "Bing_Chat_Enterprise",
+     "RETIRED - Commercial data protection for Microsoft Copilot"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "O365_w/o_Teams_Bundle_E3": {
+   "name": "Office 365 E3 EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P2",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "ENTERPRISEPREMIUM": {
+   "name": "Office 365 E5",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365 P3"
+    ]
+   ]
+  },
+  "Office_365_w/o_Teams_Bundle_E5": {
+   "name": "Office 365 E5 EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "Office_365_E5_EEA_(no_Teams)_without_Audio_Conferencing": {
+   "name": "Office 365 E5 EEA (no Teams) without Audio Conferencing",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "ENTERPRISEPREMIUM_NOPSTNCONF": {
+   "name": "Office 365 E5 Without Audio Conferencing",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "DESKLESSPACK": {
+   "name": "Office 365 F3",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_F1",
+     "Power Virtual Agents for Office 365 F1"
+    ]
+   ]
+  },
+  "Office_365_F3_EEA_(no_Teams)": {
+   "name": "Office 365 F3 EEA (no Teams)",
+   "plans": [
+    [
+     "POWER_VIRTUAL_AGENTS_O365_F1",
+     "Power Virtual Agents for Office 365"
+    ]
+   ]
+  },
+  "POWERAPPS_PER_APP_NEW": {
+   "name": "Power Apps per app plan (1 app or portal)",
+   "plans": [
+    [
+     "CDSAICAPACITY_PERAPP",
+     "AI Builder capacity Per App add-on"
+    ]
+   ]
+  },
+  "POWERAPPS_PER_APP_GCC_NEW": {
+   "name": "Power Apps per app plan (1 app or website) for Government",
+   "plans": [
+    [
+     "CDSAICAPACITY_PERAPP",
+     "AI Builder capacity Per App add-on"
+    ]
+   ]
+  },
+  "POWERAPPS_PER_USER": {
+   "name": "Power Apps Premium",
+   "plans": [
+    [
+     "CDSAICAPACITY_PERUSER",
+     "DO NOT USE - AI Builder capacity Per User add-on"
+    ],
+    [
+     "CDSAICAPACITY_PERUSER_NEW",
+     "AI Builder capacity Per User add-on"
+    ]
+   ]
+  },
+  "POWERAPPS_PER_USER_GCC": {
+   "name": "Power Apps Premium for Government",
+   "plans": [
+    [
+     "CDSAICAPACITY_PERUSER",
+     "AI Builder capacity Per User add-on"
+    ],
+    [
+     "CDSAICAPACITY_PERUSER_NEW",
+     "AI Builder capacity Per User add-on"
+    ]
+   ]
+  },
+  "VIRTUAL_AGENT_BASE": {
+   "name": "Power Virtual Agent",
+   "plans": [
+    [
+     "VIRTUAL_AGENT_BASE",
+     "Virtual Agent Base"
+    ],
+    [
+     "FLOW_VIRTUAL_AGENT_BASE",
+     "Power Automate for Virtual Agent"
+    ],
+    [
+     "CDS_VIRTUAL_AGENT_BASE",
+     "Common Data Service for Virtual Agent Base"
+    ]
+   ]
+  },
+  "VIRTUAL_AGENT_BASE_GCC": {
+   "name": "Power Virtual Agent for GCC",
+   "plans": [
+    [
+     "Virtual_Agent_Base_GCC",
+     "Virtual Agent Base for GCC"
+    ],
+    [
+     "FLOW_Virtual_Agent_Base_Gov",
+     "Power Automate for Virtual Agent for GCC"
+    ],
+    [
+     "CDS_Virtual_Agent_Base_Gov",
+     "Dataverse for Virtual Agent Base for GCC"
+    ]
+   ]
+  },
+  "POWERFLOWGCC_TEST": {
+   "name": "PowerApps & Flow GCC Test - O365 & Dyn365 Plans",
+   "plans": [
+    [
+     "CDSAICAPACITY_PERAPP",
+     "AI Builder capacity Per App add-on"
+    ],
+    [
+     "CDSAICAPACITY_PERUSER",
+     "AI Builder capacity Per User add-on"
+    ]
+   ]
+  },
+  "MICROSOFT_365_E7": {
+   "name": "Microsoft 365 E7",
+   "plans": [
+    [
+     "ENTRA_NETWORK_CONTROLS_FOR_ASSISTIVE_AGENTS",
+     "Microsoft Entra Network Controls for Assistive Agents"
+    ],
+    [
+     "ENTRA_ID_GOV_FOR_ASSISTIVE_AGENTS",
+     "Microsoft Entra ID Governance for Assistive Agents"
+    ],
+    [
+     "INSIDER_RISK_MANAGEMENT_FOR_AGENTS",
+     "Microsoft Purview Insider Risk Management for Agents"
+    ],
+    [
+     "INFORMATION_PROTECTION_FOR_AGENTS",
+     "Microsoft Purview Information Protection for Agents"
+    ],
+    [
+     "EDISCOVERY_FOR_AGENTS",
+     "Microsoft Purview eDiscovery for Agents"
+    ],
+    [
+     "DEFENDER_FOR_AI",
+     "Microsoft Defender for AI"
+    ],
+    [
+     "DATA_LOSS_PREVENTION_FOR_AGENTS",
+     "Microsoft Purview Data Loss Prevention for Agents"
+    ],
+    [
+     "DATA_LIFECYCLE_MANAGEMENT_FOR_AGENTS",
+     "Microsoft Purview Data Lifecycle Management for Agents"
+    ],
+    [
+     "COMPLIANCE_MANAGER_FOR_AGENTS",
+     "Microsoft Purview Compliance Manager for Agents"
+    ],
+    [
+     "COMMUNICATION_COMPLIANCE_FOR_AGENTS",
+     "Microsoft Purview Communication Compliance for Agents"
+    ],
+    [
+     "AUDIT_FOR_AGENTS",
+     "Microsoft Purview Audit for Agents"
+    ],
+    [
+     "AGENT_365",
+     "Agent 365"
+    ],
+    [
+     "POWER_VIRTUAL_AGENTS_O365_P3",
+     "Power Virtual Agents for Office 365"
+    ],
+    [
+     "M365_COPILOT_CONNECTORS",
+     "Power Platform Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "M365_COPILOT_BUSINESS_CHAT",
+     "Microsoft Copilot with Graph-grounded chat"
+    ],
+    [
+     "M365_COPILOT_APPS",
+     "Microsoft 365 Copilot in Productivity Apps"
+    ],
+    [
+     "M365_COPILOT_TEAMS",
+     "Microsoft 365 Copilot in Microsoft Teams"
+    ],
+    [
+     "M365_COPILOT_SHAREPOINT",
+     "Microsoft 365 Copilot for SharePoint"
+    ],
+    [
+     "M365_COPILOT_INTELLIGENT_SEARCH",
+     "Intelligent Search"
+    ],
+    [
+     "GRAPH_CONNECTORS_COPILOT",
+     "Graph Connectors in Microsoft 365 Copilot"
+    ],
+    [
+     "COPILOT_STUDIO_IN_COPILOT_FOR_M365",
+     "Copilot Studio in Copilot for M365"
+    ]
+   ]
+  },
+  "AGENT_365": {
+   "name": "Agent 365",
+   "plans": [
+    [
+     "AGENT_365",
+     "Agent 365"
+    ],
+    [
+     "AUDIT_FOR_AGENTS",
+     "Microsoft Purview Audit for Agents"
+    ],
+    [
+     "COMMUNICATION_COMPLIANCE_FOR_AGENTS",
+     "Microsoft Purview Communication Compliance for Agents"
+    ],
+    [
+     "COMPLIANCE_MANAGER_FOR_AGENTS",
+     "Microsoft Purview Compliance Manager for Agents"
+    ],
+    [
+     "DATA_LIFECYCLE_MANAGEMENT_FOR_AGENTS",
+     "Microsoft Purview Data Lifecycle Management for Agents"
+    ],
+    [
+     "DATA_LOSS_PREVENTION_FOR_AGENTS",
+     "Microsoft Purview Data Loss Prevention for Agents"
+    ],
+    [
+     "DEFENDER_FOR_AI",
+     "Microsoft Defender for AI"
+    ],
+    [
+     "EDISCOVERY_FOR_AGENTS",
+     "Microsoft Purview eDiscovery for Agents"
+    ],
+    [
+     "ENTRA_ID_GOV_FOR_ASSISTIVE_AGENTS",
+     "Microsoft Entra ID Governance for Assistive Agents"
+    ],
+    [
+     "ENTRA_NETWORK_CONTROLS_FOR_ASSISTIVE_AGENTS",
+     "Microsoft Entra Network Controls for Assistive Agents"
+    ],
+    [
+     "INFORMATION_PROTECTION_FOR_AGENTS",
+     "Microsoft Purview Information Protection for Agents"
+    ],
+    [
+     "INSIDER_RISK_MANAGEMENT_FOR_AGENTS",
+     "Microsoft Purview Insider Risk Management for Agents"
+    ]
+   ]
+  }
+ },
+ "ai_plans": [
+  [
+   "AGENT_365",
+   "Agent 365"
+  ],
+  [
+   "AUDIT_FOR_AGENTS",
+   "Microsoft Purview Audit for Agents"
+  ],
+  [
+   "Bing_Chat_Enterprise",
+   "Commercial data protection for Microsoft Copilot"
+  ],
+  [
+   "Bing_Chat_Enterprise",
+   "RETIRED - Commercial data protection for Microsoft Copilot"
+  ],
+  [
+   "CCIBOTS_PRIVPREV_VIRAL",
+   "Dynamics 365 AI for Customer Service Virtual Agents Viral"
+  ],
+  [
+   "CDSAICAPACITY",
+   "AI Builder capacity add-on"
+  ],
+  [
+   "CDSAICAPACITY_PERAPP",
+   "AI Builder capacity Per App add-on"
+  ],
+  [
+   "CDSAICAPACITY_PERUSER",
+   "AI Builder capacity Per User add-on"
+  ],
+  [
+   "CDSAICAPACITY_PERUSER",
+   "DO NOT USE - AI Builder capacity Per User add-on"
+  ],
+  [
+   "CDSAICAPACITY_PERUSER_NEW",
+   "AI Builder capacity Per User add-on"
+  ],
+  [
+   "CDS_AI_Capacity_FI",
+   "AI Builder Capacity Add-on"
+  ],
+  [
+   "CDS_Copilot_for_Finance_Trial",
+   "Dataverse for Copilot for Finance Trial"
+  ],
+  [
+   "CDS_VIRTUAL_AGENT_BASE",
+   "Common Data Service for Virtual Agent Base"
+  ],
+  [
+   "CDS_VIRTUAL_AGENT_BASE_MESSAGES",
+   "CDS_VIRTUAL_AGENT_BASE_MESSAGES"
+  ],
+  [
+   "CDS_VIRTUAL_AGENT_BASE_MESSAGES",
+   "Dataverse for Microsoft Copilot Studio"
+  ],
+  [
+   "CDS_VIRTUAL_AGENT_USL",
+   "Common Data Service"
+  ],
+  [
+   "CDS_Virtual_Agent_Base_Gov",
+   "Dataverse for Virtual Agent Base for GCC"
+  ],
+  [
+   "CDS_Virtual_Agent_Usl_GCC",
+   "Dataverse for Virtual Agent USL for GCC"
+  ],
+  [
+   "CDS_Virtual_Agent_Usl_Gov",
+   "Dataverse for Virtual Agent USL for GCC"
+  ],
+  [
+   "COMMUNICATION_COMPLIANCE_FOR_AGENTS",
+   "Microsoft Purview Communication Compliance for Agents"
+  ],
+  [
+   "COMPLIANCE_MANAGER_FOR_AGENTS",
+   "Microsoft Purview Compliance Manager for Agents"
+  ],
+  [
+   "COPILOT_STUDIO_IN_COPILOT_FOR_M365",
+   "Copilot Studio in Copilot for M365"
+  ],
+  [
+   "DATA_LIFECYCLE_MANAGEMENT_FOR_AGENTS",
+   "Microsoft Purview Data Lifecycle Management for Agents"
+  ],
+  [
+   "DATA_LOSS_PREVENTION_FOR_AGENTS",
+   "Microsoft Purview Data Loss Prevention for Agents"
+  ],
+  [
+   "DEFENDER_FOR_AI",
+   "Microsoft Defender for AI"
+  ],
+  [
+   "DYN365_AI_SERVICE_INSIGHTS",
+   "Dynamics 365 AI for Customer Service Trial"
+  ],
+  [
+   "DYN365_SALES_INSIGHTS",
+   "Dynamics 365 AI for Sales (Embedded)"
+  ],
+  [
+   "EDISCOVERY_FOR_AGENTS",
+   "Microsoft Purview eDiscovery for Agents"
+  ],
+  [
+   "ENTRA_ID_GOV_FOR_ASSISTIVE_AGENTS",
+   "Microsoft Entra ID Governance for Assistive Agents"
+  ],
+  [
+   "ENTRA_NETWORK_CONTROLS_FOR_ASSISTIVE_AGENTS",
+   "Microsoft Entra Network Controls for Assistive Agents"
+  ],
+  [
+   "FLOW_Copilot_for_Finance_Trial",
+   "Power Automate for Copilot for Finance Trial"
+  ],
+  [
+   "FLOW_VIRTUAL_AGENT_BASE",
+   "Power Automate for Virtual Agent"
+  ],
+  [
+   "FLOW_VIRTUAL_AGENT_BASE_MESSAGES",
+   "FLOW_VIRTUAL_AGENT_BASE_MESSAGES"
+  ],
+  [
+   "FLOW_VIRTUAL_AGENT_BASE_MESSAGES",
+   "Power Automate for Microsoft Copilot Studio"
+  ],
+  [
+   "FLOW_VIRTUAL_AGENT_USL",
+   "Power Automate for Virtual Agent"
+  ],
+  [
+   "FLOW_Virtual_Agent_Base_Gov",
+   "Power Automate for Virtual Agent for GCC"
+  ],
+  [
+   "FLOW_Virtual_Agent_Base_Gov_High",
+   "Flow for Virtual Agent for GCC High"
+  ],
+  [
+   "Flow_Virtual_Agent_Usl_Gov",
+   "Flow for Virtual Agent for GCC"
+  ],
+  [
+   "Flow_Virtual_Agent_Usl_Gov_High",
+   "Flow for Virtual Agent for GCC High"
+  ],
+  [
+   "GRAPH_CONNECTORS_COPILOT",
+   "Graph Connectors in Microsoft 365 Copilot"
+  ],
+  [
+   "INFORMATION_PROTECTION_FOR_AGENTS",
+   "Microsoft Purview Information Protection for Agents"
+  ],
+  [
+   "INSIDER_RISK_MANAGEMENT_FOR_AGENTS",
+   "Microsoft Purview Insider Risk Management for Agents"
+  ],
+  [
+   "M365_COPILOT_APPS",
+   "Microsoft 365 Copilot in Productivity Apps"
+  ],
+  [
+   "M365_COPILOT_BUSINESS_CHAT",
+   "Microsoft 365 Chat"
+  ],
+  [
+   "M365_COPILOT_BUSINESS_CHAT",
+   "Microsoft Copilot with Graph-grounded chat"
+  ],
+  [
+   "M365_COPILOT_CONNECTORS",
+   "Power Platform Connectors in Microsoft 365 Copilot"
+  ],
+  [
+   "M365_COPILOT_INTELLIGENT_SEARCH",
+   "Intelligent Search"
+  ],
+  [
+   "M365_COPILOT_SHAREPOINT",
+   "Microsoft 365 Copilot for SharePoint"
+  ],
+  [
+   "M365_COPILOT_TEAMS",
+   "Microsoft 365 Copilot in Microsoft Teams"
+  ],
+  [
+   "Microsoft_Copilot_for_Sales",
+   "Microsoft Copilot for Sales"
+  ],
+  [
+   "Microsoft_Copilot_for_Sales_PowerAutomate",
+   "Microsoft Copilot for Sales with Power Automate"
+  ],
+  [
+   "Microsoft_Viva_Sales_PowerAutomate",
+   "Microsoft Sales Copilot Premium with Power Automate"
+  ],
+  [
+   "Microsoft_Viva_Sales_PremiumTrial",
+   "Microsoft Sales Copilot Premium & Trial"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_D365_CS_CHAT",
+   "Power Virtual Agents for Chat"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_D365_CS_CHAT_GOV",
+   "Power Virtual Agents for Chat for Gov"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING",
+   "Power Virtual Agents for Digital Messaging"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_D365_CS_MESSAGING_GOV",
+   "Power Virtual Agents for Digital Messaging for Gov"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_D365_CS_VOICE",
+   "Power Virtual Agents for Customer Service Voice"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_D365_CS_VOICE_GOV",
+   "Power Virtual Agents for Customer Service Voice for Government"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_F1",
+   "Power Virtual Agents for Office 365"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_F1",
+   "Power Virtual Agents for Office 365 F1"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_P1",
+   "POWER VIRTUAL AGENTS FOR OFFICE 365 P1"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_P1",
+   "Power Virtual Agents for Office 365"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_P1",
+   "Power Virtual Agents for Office 365 P1"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_P2",
+   "Power Virtual Agents for Office 365"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_P2",
+   "Power Virtual Agents for Office 365 P2"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_P3",
+   "Power Virtual Agents for Office 365"
+  ],
+  [
+   "POWER_VIRTUAL_AGENTS_O365_P3",
+   "Power Virtual Agents for Office 365 P3"
+  ],
+  [
+   "Power_Virtual_Agent_Usl_GCC",
+   "Power Virtual Agent USL for GCC"
+  ],
+  [
+   "Power_Virtual_Agent_Usl_GCC_High",
+   "Power Virtual Agent USL for GCC High"
+  ],
+  [
+   "SOCIAL_ENGAGEMENT_APP_USER",
+   "Dynamics 365 AI for Market Insights - Free"
+  ],
+  [
+   "VIRTUAL_AGENT_BASE",
+   "Virtual Agent Base"
+  ],
+  [
+   "VIRTUAL_AGENT_BASE_MESSAGES",
+   "Microsoft Copilot Studio \u2013 Messages"
+  ],
+  [
+   "VIRTUAL_AGENT_BASE_MESSAGES",
+   "VIRTUAL_AGENT_BASE_MESSAGES"
+  ],
+  [
+   "VIRTUAL_AGENT_USL",
+   "Virtual Agent"
+  ],
+  [
+   "Virtual_Agent_Base_GCC",
+   "Virtual Agent Base for GCC"
+  ],
+  [
+   "Virtual_Agent_Usl_Gov",
+   "Virtual Agent for GCC"
+  ],
+  [
+   "Virtual_Agent_Usl_Gov_High",
+   "Virtual Agent for GCC High"
+  ],
+  [
+   "financecopilot_trial",
+   "Copilot for Finance Trial"
+  ]
+ ]
+}
