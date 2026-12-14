@@ -182,7 +182,7 @@ td.desc{min-width:320px;max-width:430px;line-height:1.6}
 .legend .name{font-size:13px}.legend .desc{color:var(--muted);font-size:13px;margin-top:3px}
 td.mark{text-align:center;font-size:16px;width:92px}
 .yes{color:var(--ok);font-weight:700}.no{color:#cbd5e1}
-tr.diff td{background:var(--diff)}
+tr.common td{background:#f0fdf4}
 tr.cat td{background:var(--cat);font-weight:700;text-align:left}
 thead th.add{background:#334155}
 details summary{cursor:pointer;font-weight:600}
@@ -220,7 +220,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.view);history.rep
 show((location.hash||'').slice(1)&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):tabs[0].dataset.view);
 """
 
-FOOTER = """Highlighted rows contain plans that are not in every license (standalone add-on columns, shaded grey, are excluded from this comparison). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus one or more add-ons, calculated as the union of their plans."""
+FOOTER = """Highlighted rows are plans included in every license in the table (standalone add-on columns, shaded grey, are excluded from this check). "Differences only" shows the rest. The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus one or more add-ons, calculated as the union of their plans."""
 
 
 TYPE_LABEL = {"added": "Added", "removed": "Removed", "new_sku": "New SKU", "retired_sku": "Retired SKU"}
@@ -254,7 +254,7 @@ def render_view(view, plans, cols, descs):
             hits = [i in c["plans"] for c in cols.values()]
             base_hits = [i in c["plans"] for l, c in cols.items() if l not in addon_only]
             desc = descs.get(pl["name"], "—")
-            klass = "row" if all(base_hits) else "row diff"
+            klass = "row common" if all(base_hits) else "row diff"
             text = f"{pl['friendly']} {pl['name']} {desc}".lower()
             a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc">{E(desc)}</td>')
             a("".join(f'<td class="mark">{"<span class=yes>&#10004;</span>" if h else "<span class=no>&mdash;</span>"}</td>' for h in hits))
