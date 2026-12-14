@@ -128,7 +128,7 @@ def detect_changes(skus, plans, cols, prev):
 CSS = """
 :root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--brand:#0b5cad;--ok:#0a7d32;--warn:#b45309;--diff:#fffbeb;--cat:#eef2f7}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
 .wrap{max-width:1500px;margin:0 auto;padding:28px 22px 60px}
 header h1{margin:0 0 6px;font-size:26px;letter-spacing:-.2px}
 header p{margin:0;color:var(--muted)}
@@ -154,16 +154,14 @@ h2{font-size:17px;margin:0 0 10px}
 .tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-height:78vh}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
-thead th{position:sticky;top:0;background:#0f172a;color:#fff;font-weight:600;z-index:2;white-space:nowrap}
+thead th{text-align:left;position:sticky;top:0;background:#0f172a;color:#fff;font-weight:600;z-index:2;white-space:nowrap}
 thead th.lic{text-align:center}
 thead th small{display:block;font-weight:400;opacity:.7;font-size:11px}
-td.plan{direction:ltr;text-align:left;min-width:230px}
+td.plan{min-width:230px}
 td.plan b{display:block}
 td.plan code{color:var(--muted);font-size:11px}
 td.desc{min-width:320px;max-width:430px;line-height:1.6}
-.matrix{text-align:left}.matrix th{text-align:left}th.ar-h{text-align:right}
-.legend .en{font-size:13px}.legend .ar{color:var(--muted);font-size:13px;margin-top:3px}
-bdi{unicode-bidi:isolate}
+.legend .name{font-size:13px}.legend .desc{color:var(--muted);font-size:13px;margin-top:3px}
 td.mark{text-align:center;font-size:16px;width:92px}
 .yes{color:var(--ok);font-weight:700}.no{color:#cbd5e1}
 tr.diff td{background:var(--diff)}
@@ -189,20 +187,6 @@ function apply(){
 }
 [q,diff,cat].forEach(el=>el.addEventListener('input',apply));apply();
 """
-
-LATIN_RUN = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .:/+&_'\"\-]*[A-Za-z0-9]|[A-Za-z0-9]")
-
-
-def mixed(text):
-    """Isolate each English run inside Arabic text as LTR (escaping each piece), so mixed sentences render in order."""
-    out, pos = [], 0
-    for m in LATIN_RUN.finditer(text):
-        out.append(E(text[pos:m.start()]))
-        out.append(f'<bdi dir="ltr">{E(m.group(0))}</bdi>')
-        pos = m.end()
-    out.append(E(text[pos:]))
-    return "".join(out)
-
 
 FOOTER = """Highlighted rows contain plans that are not in every license (standalone add-on columns, shaded grey, are excluded from this comparison). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus an add-on, calculated as the union of both."""
 
@@ -238,34 +222,34 @@ def render(skus, plans, cols, changelog, last_mod):
     if not changelog:
         a('<p style="margin:0;color:var(--muted)">No changes recorded yet. The first run is the baseline; changes are logged from the next run on.</p>')
     else:
-        a('<ul class="changes" dir="ltr" style="margin:0;padding-inline-start:18px;text-align:left">')
+        a('<ul class="changes" style="margin:0;padding-inline-start:18px;text-align:left">')
         for c in recent:
-            a(f"<li dir='ltr'><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
+            a(f"<li><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
         a("</ul>")
         if len(changelog) > len(recent):
-            a(f"<details style='margin-top:10px'><summary>Full history ({len(changelog)})</summary><ul class='changes' dir='ltr' style='text-align:left'>")
+            a(f"<details style='margin-top:10px'><summary>Full history ({len(changelog)})</summary><ul class='changes' style='text-align:left'>")
             for c in changelog[len(recent):]:
-                a(f"<li dir='ltr'><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
+                a(f"<li><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
             a("</ul></details>")
     a("</div></section>")
 
     # Legend
     a('<section><h2>Abbreviations</h2><div class="legend">')
     for k, v in CONFIG["legend"].items():
-        name, _, ar = v.partition(" - ")
-        a(f'<div><div class="en" dir="ltr"><b>{E(k)}</b> {E(name)}</div><div class="ar">{E(ar)}</div></div>')
+        name, _, desc = v.partition(" - ")
+        a(f'<div><div class="name"><b>{E(k)}</b> {E(name)}</div><div class="desc">{E(desc)}</div></div>')
     a("</div></section>")
 
     # Matrix
     all_ids = set().union(*(c["plans"] for c in cols.values())) if cols else set()
-    a('<section class="matrix" dir="ltr"><h2>Security Matrix</h2><div class="controls">')
-    a('<input type="search" id="q" dir="auto" placeholder="Search plan or feature…">')
+    a('<section class="matrix"><h2>Security Matrix</h2><div class="controls">')
+    a('<input type="search" id="q" placeholder="Search plan or feature…">')
     a('<select id="cat"><option value="">All categories</option>' + "".join(f'<option value="{E(c)}">{E(c)}</option>' for c in cats) + "</select>")
     a('<label><input type="checkbox" id="diff"> Differences only</label><span class="count" id="cnt"></span></div>')
     a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th>What it includes</th>')
     for label, c in cols.items():
         tag = " add" if label in addon_only else ""
-        a(f'<th class="lic{tag}" dir="ltr">{E(label)}<small>{len(c["plans"])} security plans</small></th>')
+        a(f'<th class="lic{tag}">{E(label)}<small>{len(c["plans"])} security plans</small></th>')
     a("</tr></thead>")
     span = len(cols) + 2
     for cat in cats:
