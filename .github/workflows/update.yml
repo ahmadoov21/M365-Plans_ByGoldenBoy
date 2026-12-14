@@ -1,4 +1,4 @@
-name: Daily update - M365 Security Matrix
+name: Daily update - M365 Licenses Plans
 
 on:
   schedule:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: matrix-update
+  group: m365-licenses-plans-update
   cancel-in-progress: false
 
 jobs:
