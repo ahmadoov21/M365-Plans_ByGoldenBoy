@@ -1,0 +1,85 @@
+{
+  "source": {
+    "learn_url": "https://learn.microsoft.com/en-us/entra/identity/users/licensing-service-plan-reference",
+    "csv_url": "https://download.microsoft.com/download/e/3/e/e3e9faf2-f28b-490a-9ada-c6089a1fc5b0/Product%20names%20and%20service%20plan%20identifiers%20for%20licensing.csv"
+  },
+  "columns": {
+    "Business Premium": [
+      "SPB"
+    ],
+    "BP + Defender Suite": [
+      "SPB",
+      "re:^Microsoft Defender Suite for (Microsoft 365 )?Business Premium$"
+    ],
+    "BP + Purview Suite": [
+      "SPB",
+      "re:^Microsoft Purview Suite for (Microsoft 365 )?Business Premium$"
+    ],
+    "M365 E3": [
+      "SPE_E3"
+    ],
+    "E3 + Defender Suite": [
+      "SPE_E3",
+      "IDENTITY_THREAT_PROTECTION"
+    ],
+    "M365 E5": [
+      "SPE_E5"
+    ]
+  },
+  "categories": {
+    "Identity - Microsoft Entra ID": "AAD_PREMIUM|Entra ID P\\d|Azure Active Directory Premium|MFA_PREMIUM|Identity Governance|ENTRA_|Entra Internet Access|Entra Private Access|Verified ID|Permissions Management",
+    "Identity Threat - Microsoft Defender for Identity (MDI)": "\\bATA\\b|Defender for Identity|Advanced Threat Analytics",
+    "Endpoint - Microsoft Defender for Endpoint (MDE) / for Business (MDB)": "WINDEFATP|\\bMDE_|DEFENDER_ENDPOINT|Defender for Endpoint|Defender for Business|MDATP",
+    "Email & Collaboration - Microsoft Defender for Office 365 (MDO)": "ATP_ENTERPRISE|THREAT_INTELLIGENCE|Defender for Office|SAFEDOCS",
+    "Cloud Apps - Microsoft Defender for Cloud Apps (MDCA)": "ADALLOM|Cloud App Security|Defender for Cloud Apps|Cloud App Discovery",
+    "XDR - Microsoft Defender XDR": "\\bMTP\\b|Microsoft 365 Defender|Defender XDR|Vulnerability Management|\\bTVM\\b",
+    "Device Management - Microsoft Intune": "INTUNE|Remote Help|Endpoint Privilege|Autopatch",
+    "Information Protection & DLP - Microsoft Purview": "RMS_S|\\bMIP_|\\bAIP\\b|Information Protection|Azure Rights|Data Loss Prevention|\\bDLP\\b|ENDPOINTDLP|COMMUNICATIONS_DLP|PREMIUM_ENCRYPTION|ML_CLASSIFICATION|Data Classification|INFO_GOVERNANCE|Information Governance|RECORDS_MANAGEMENT|Records Management",
+    "Insider Risk & Governance - Microsoft Purview": "INSIDER_RISK|Insider Risk|COMMUNICATIONS_COMPLIANCE|Communication Compliance|INFORMATION_BARRIERS|Information Barriers|LOCKBOX|Lockbox|CUSTOMER_KEY|Customer Key|PAM_ENTERPRISE|Privileged Access|Data Investigations",
+    "eDiscovery & Audit - Microsoft Purview": "EQUIVIO|eDiscovery|ADVANCED_AUDITING|\\bAudit"
+  },
+  "descriptions": {
+    "AAD_PREMIUM": "Conditional Access، MFA، SSPR مع password writeback، Entra Connect / Cloud Sync، Application Proxy، Dynamic groups، Cloud App Discovery.",
+    "MFA_PREMIUM": "Microsoft Entra MFA: طرق التحقق (Authenticator، FIDO2، SMS، OATH tokens) وإعداداتها.",
+    "AAD_PREMIUM_P2": "كل شي بـ P1 + ID Protection (user risk و sign-in risk، و risk-based Conditional Access)، PIM (صلاحيات أدمن just-in-time مع approval)، و Access reviews الأساسية. ملاحظة: Lifecycle workflows والميزات المتقدمة للـ Entitlement management صارت ضمن Entra ID Governance.",
+    "ATA": "MDI: sensor على الـ Domain Controllers و AD FS و AD CS. بيكشف هجمات AD متل Pass-the-Hash و Pass-the-Ticket و Kerberoasting و DCSync و lateral movement و reconnaissance، وبيعطي Identity posture assessments.",
+    "MDE_SMB": "MDB: كل ميزات MDE P1 + EDR مبسّط، Automated investigation & response، و Vulnerability management. لحد 300 مستخدم و 5 أجهزة لكل مستخدم، وفيه onboarding وإعدادات مبسطة.",
+    "MDE_LITE": "MDE P1: Next-gen antivirus، ASR rules، Device control، Web content filtering، Network protection، و manual response actions (isolate، AV scan). ما فيه EDR.",
+    "WINDEFATP": "MDE P2: كل ميزات P1 + EDR كامل، AIR، Advanced hunting بـ KQL، Defender Vulnerability Management (core)، Threat analytics، Sandbox (deep analysis)، و retention للبيانات 6 أشهر.",
+    "ATP_ENTERPRISE": "MDO P1: Safe Attachments، Safe Links، Anti-phishing مع user/domain impersonation protection، حماية الملفات بـ SharePoint و OneDrive و Teams، و Real-time detections.",
+    "THREAT_INTELLIGENCE": "MDO P2: كل ميزات P1 + Threat Explorer، Threat Trackers، Campaign views، AIR، Attack simulation training، وتكامل مع Defender XDR و Advanced hunting للإيميل.",
+    "ADALLOM_S_STANDALONE": "MDCA (CASB): Shadow IT discovery، App governance للـ OAuth apps، Session و access control عن طريق Conditional Access App Control، كشف anomalies بتطبيقات الـ SaaS، و SaaS Security Posture Management.",
+    "ADALLOM_S_O365": "Office 365 Cloud App Security: نسخة محدودة من MDCA. كشف anomalies وسياسات بس لتطبيقات Office 365.",
+    "ADALLOM_S_DISCOVERY": "Cloud App Discovery: Shadow IT discovery بس، يعني بيكشف شو تطبيقات SaaS مستخدمة من الـ logs. ما فيه أي controls.",
+    "MTP": "Defender XDR: بيربط الإشارات من MDE و MDO و MDI و MDCA بـ incidents موحدة، وفيه Advanced hunting عبر كل المنتجات و Automatic attack disruption.",
+    "INTUNE_A": "Intune P1: MDM و MAM، Compliance policies (بتغذي Conditional Access)، Configuration profiles، Autopilot، نشر التطبيقات، Windows Update rings، وسياسات BitLocker و LAPS.",
+    "RMS_S_ENTERPRISE": "Azure Rights Management: تشفير وحماية الإيميل والملفات (Encrypt-Only و Do Not Forward)، وهو الأساس اللي بتشتغل عليه الـ sensitivity labels.",
+    "RMS_S_PREMIUM": "Information Protection P1: Sensitivity labels يدوية و default labels، و Information Protection scanner للملفات الـ on-prem (labeling يدوي و default).",
+    "RMS_S_PREMIUM2": "Information Protection P2: كل P1 + automatic labeling للملفات الـ on-prem بالـ scanner، بناءً على الـ Sensitive info types.",
+    "MIP_S_CLP1": "Information Protection for Office 365 Standard: Sensitivity labeling يدوي جوا تطبيقات Office.",
+    "MIP_S_CLP2": "Information Protection for Office 365 Premium: Auto-labeling (client-side و service-side) بناءً على Sensitive info types و Trainable classifiers.",
+    "MICROSOFTENDPOINTDLP": "Endpoint DLP: بيمنع نسخ الملفات الحساسة لـ USB أو cloud غير موثوق أو printer أو clipboard على أجهزة Windows و macOS.",
+    "COMMUNICATIONS_DLP": "DLP لرسائل Teams: بيحجب المحادثات والملفات الحساسة اللي بتنبعت بالـ chats والـ channels.",
+    "PREMIUM_ENCRYPTION": "Premium Encryption: Double Key Encryption للبيانات الحساسة جداً، يعني لازم مفتاحين واحد منهم عندك إنت.",
+    "ML_CLASSIFICATION": "Trainable classifiers: تصنيف المحتوى بالـ machine learning (متل العقود والسير الذاتية والكود) لتستعمله بالـ DLP والـ labeling.",
+    "INFO_GOVERNANCE": "Data Lifecycle Management: Retention policies و retention labels تلقائية، و Adaptive scopes.",
+    "RECORDS_MANAGEMENT": "Records Management: تحديد المستندات كـ records غير قابلة للتعديل، File plan، و Disposition review قبل الحذف.",
+    "INSIDER_RISK": "Insider Risk Management: بيكشف تسريب البيانات من الموظفين (متل التسريب قبل الاستقالة) مع pseudonymization، وفيه Adaptive Protection بيربطه بالـ DLP.",
+    "COMMUNICATIONS_COMPLIANCE": "Communication Compliance: بيراقب Teams و Exchange و Viva Engage حسب السياسات، متل التحرش ومشاركة المعلومات الحساسة وتضارب المصالح.",
+    "INFORMATION_BARRIERS": "Information Barriers: Ethical walls بتمنع مجموعات معينة من التواصل أو المشاركة بـ Teams و SharePoint.",
+    "LOCKBOX_ENTERPRISE": "Customer Lockbox: ما بيقدر مهندس Microsoft يوصل لبياناتك وقت الـ support إلا بموافقتك الصريحة.",
+    "CUSTOMER_KEY": "Customer Key: تشفير البيانات at rest بمفاتيح إنت بتملكها بـ Azure Key Vault.",
+    "PAM_ENTERPRISE": "Privileged Access Management: موافقة just-in-time على مهام أدمن محددة بـ Exchange Online.",
+    "EQUIVIO_ANALYTICS": "eDiscovery Premium: Cases مع custodians، Legal hold، Review sets، و Analytics (near-duplicates، email threading، relevance).",
+    "M365_ADVANCED_AUDITING": "Audit Premium: retention للـ audit logs لسنة كـ default وفيك تمددها لـ 10 سنين، Custom audit retention policies، و bandwidth أعلى للـ Management API."
+  },
+  "legend": {
+    "MDE": "Microsoft Defender for Endpoint - حماية الأجهزة، ومتوفر بخطتين P1 و P2",
+    "MDB": "Microsoft Defender for Business - النسخة اللي بتجي مع Business Premium، بين P1 و P2",
+    "MDO": "Microsoft Defender for Office 365 - حماية الإيميل و Teams و SharePoint و OneDrive",
+    "MDI": "Microsoft Defender for Identity - حماية الـ Active Directory الـ on-prem",
+    "MDCA": "Microsoft Defender for Cloud Apps - CASB لتطبيقات الـ SaaS",
+    "MDR": "Managed Detection & Response - خدمة SOC مُدارة من Microsoft (Defender Experts for XDR أو MDR)، بتنشرى لحالها ومش جزء من أي رخصة بهالجدول"
+  },
+  "watch_new_sku_regex": "Defender|Purview|Entra|Security|Compliance|Business Premium|\\bE5\\b|\\bE3\\b|Intune|Sentinel"
+}
