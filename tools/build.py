@@ -272,9 +272,9 @@ def render(view_list, plans, all_cols, changelog, last_mod):
     a = p.append
     a(f"""<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M365 Security</title><style>{CSS}</style></head><body><div class="wrap">
-<header><h1>M365 Security</h1>
-<p>Security Comparison Between Licenses and Add-ons</p></header>
+<title>M365 Plans</title><style>{CSS}</style></head><body><div class="wrap">
+<header><h1>M365 Plans</h1>
+<p>M365 Comparison Plans</p></header>
 <div class="meta">
 <span class="chip">Source: <a href="{E(src['learn_url'])}" target="_blank" rel="noopener">Microsoft Learn — Product names and service plan identifiers for licensing</a></span>
 <span class="chip">Last modified by Microsoft: <b>{E(last_mod)}</b></span>
