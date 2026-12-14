@@ -182,9 +182,8 @@ td.desc{min-width:320px;max-width:430px;line-height:1.6}
 .legend .name{font-size:13px}.legend .desc{color:var(--muted);font-size:13px;margin-top:3px}
 td.mark{text-align:center;font-size:16px;width:92px}
 .yes{color:var(--ok);font-weight:700}.no{color:#cbd5e1}
-tr.common td{background:#f0fdf4}
 tr.cat td{background:var(--cat);font-weight:700;text-align:left}
-thead th.add{background:#334155}
+thead th.add{background:#0f172a}
 details summary{cursor:pointer;font-weight:600}
 footer{color:var(--muted);font-size:12px;margin-top:26px}
 .tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
@@ -220,7 +219,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.view);history.rep
 show((location.hash||'').slice(1)&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):tabs[0].dataset.view);
 """
 
-FOOTER = """Highlighted rows are plans included in every license in the table (standalone add-on columns, shaded grey, are excluded from this check). "Differences only" shows the rest. The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus one or more add-ons, calculated as the union of their plans."""
+FOOTER = """"Differences only" hides plans that are included in every license in the table (standalone add-on columns are excluded from this check). The comparison is at service-plan level based on Microsoft's official data; SKUs Microsoft has not yet published in the CSV are not shown. Columns with "+" are a base license plus one or more add-ons, calculated as the union of their plans."""
 
 
 TYPE_LABEL = {"added": "Added", "removed": "Removed", "new_sku": "New SKU", "retired_sku": "Retired SKU"}
