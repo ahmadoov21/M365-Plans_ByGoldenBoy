@@ -89,7 +89,7 @@ def resolve_columns(skus):
         members = [resolve(skus, s) for s in selectors]
         if not all(members):
             missing = [s for s, m in zip(selectors, members) if not m]
-            warnings.append(f"Column '{label}' skipped: {', '.join(missing)} not found in Microsoft's CSV (not published yet, renamed or retired).")
+            warnings.append(f"العمود '{label}' مخفي: Microsoft لسا ما نشرت {', '.join(missing)} بالـ CSV الرسمي. رح يطلع لحالو أول ما تنشره.")
             continue
         plans = set().union(*(m["plans"] for m in members))
         cols[label] = {"skus": members, "plans": plans}
@@ -207,7 +207,7 @@ def render(skus, plans, cols, changelog, last_mod):
 </div>""")
 
     if warnings:
-        a('<section><div class="warn"><b>تنبيهات الإعداد</b><ul>' + "".join(f"<li dir='ltr' style='text-align:left'>{E(w)}</li>" for w in warnings) + "</ul></div></section>")
+        a('<section><div class="warn"><b>ملاحظات</b><ul>' + "".join(f"<li>{E(w)}</li>" for w in warnings) + "</ul></div></section>")
 
     # Changes
     a('<section><h2>آخر التغييرات</h2><div class="panel">')

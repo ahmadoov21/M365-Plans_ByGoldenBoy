@@ -22,8 +22,18 @@
       "SPE_E3",
       "IDENTITY_THREAT_PROTECTION"
     ],
+    "E3 + Purview Suite": [
+      "SPE_E3",
+      "INFORMATION_PROTECTION_COMPLIANCE"
+    ],
     "M365 E5": [
       "SPE_E5"
+    ],
+    "Defender Suite (add-on)": [
+      "IDENTITY_THREAT_PROTECTION"
+    ],
+    "Purview Suite (add-on)": [
+      "INFORMATION_PROTECTION_COMPLIANCE"
     ]
   },
   "categories": {
@@ -65,13 +75,26 @@
     "INFO_GOVERNANCE": "Data Lifecycle Management: Retention policies و retention labels تلقائية، و Adaptive scopes.",
     "RECORDS_MANAGEMENT": "Records Management: تحديد المستندات كـ records غير قابلة للتعديل، File plan، و Disposition review قبل الحذف.",
     "INSIDER_RISK": "Insider Risk Management: بيكشف تسريب البيانات من الموظفين (متل التسريب قبل الاستقالة) مع pseudonymization، وفيه Adaptive Protection بيربطه بالـ DLP.",
-    "COMMUNICATIONS_COMPLIANCE": "Communication Compliance: بيراقب Teams و Exchange و Viva Engage حسب السياسات، متل التحرش ومشاركة المعلومات الحساسة وتضارب المصالح.",
+    "COMMUNICATIONS_COMPLIANCE": "النسخة القديمة من Communication Compliance، و Microsoft مسمّيتها Retired. حل محلها MICROSOFT_COMMUNICATION_COMPLIANCE.",
     "INFORMATION_BARRIERS": "Information Barriers: Ethical walls بتمنع مجموعات معينة من التواصل أو المشاركة بـ Teams و SharePoint.",
     "LOCKBOX_ENTERPRISE": "Customer Lockbox: ما بيقدر مهندس Microsoft يوصل لبياناتك وقت الـ support إلا بموافقتك الصريحة.",
     "CUSTOMER_KEY": "Customer Key: تشفير البيانات at rest بمفاتيح إنت بتملكها بـ Azure Key Vault.",
     "PAM_ENTERPRISE": "Privileged Access Management: موافقة just-in-time على مهام أدمن محددة بـ Exchange Online.",
     "EQUIVIO_ANALYTICS": "eDiscovery Premium: Cases مع custodians، Legal hold، Review sets، و Analytics (near-duplicates، email threading، relevance).",
-    "M365_ADVANCED_AUDITING": "Audit Premium: retention للـ audit logs لسنة كـ default وفيك تمددها لـ 10 سنين، Custom audit retention policies، و bandwidth أعلى للـ Management API."
+    "M365_ADVANCED_AUDITING": "Audit Premium: retention للـ audit logs لسنة كـ default وفيك تمددها لـ 10 سنين، Custom audit retention policies، و bandwidth أعلى للـ Management API.",
+    "SAFEDOCS": "Safe Documents: بيفحص ملفات Office اللي بتنفتح بـ Protected View عن طريق Defender for Endpoint قبل ما يسمح للمستخدم يطلع منه.",
+    "INTUNE_SMBIZ": "Intune for Business Premium: نفس قدرات Intune P1 (MDM و MAM و compliance و Autopilot)، بس بالنسخة الخاصة بـ Business Premium.",
+    "INTUNE_O365": "Basic Mobility and Security: إدارة أساسية للموبايلات من Microsoft 365 (wipe، PIN، access rules). أخف بكتير من Intune.",
+    "Windows_Autopatch": "Windows Autopatch: Microsoft بتدير تحديثات Windows و Office و Edge و Teams تلقائياً بـ rings وبتوقف التحديث إذا لقت مشكلة.",
+    "MIP_S_Exchange": "Data Classification: تصنيف المحتوى الحساس بـ Exchange، وبيظهر بالـ Content explorer و Activity explorer.",
+    "BPOS_S_DlpAddOn": "Data Loss Prevention لـ Exchange و SharePoint و OneDrive. بـ E3 و E5 نفس الـ DLP جاية ضمن Exchange Online Plan 2 و SharePoint Plan 2 وما بتبين كـ plan منفصل بالجدول.",
+    "Content_Explorer": "Content explorer (Premium): بيوريك المحتوى الحساس الفعلي (الملفات والإيميلات نفسها) اللي فيها sensitive info أو labels.",
+    "ContentExplorer_Standard": "Content explorer و Activity explorer (Standard): بيوريك وين في محتوى حساس بالأرقام، بدون ما تشوف المحتوى نفسه.",
+    "CustomerLockboxA_Enterprise": "Customer Lockbox (A): نسخة إضافية من Customer Lockbox بتغطي workloads زيادة. نفس الفكرة: ما في وصول من Microsoft بلا موافقتك.",
+    "MICROSOFT_COMMUNICATION_COMPLIANCE": "Communication Compliance (النسخة الحالية): بيراقب Teams و Exchange و Viva Engage حسب السياسات، متل التحرش وتسريب المعلومات وتضارب المصالح.",
+    "INSIDER_RISK_MANAGEMENT": "Insider Risk Management - Exchange: الجزء اللي بيجمع إشارات Exchange (متل الإيميلات لبرا الشركة) لـ Insider Risk Management.",
+    "DATA_INVESTIGATIONS": "Data Investigations: ميزة قديمة لتحقيقات تسريب البيانات، و Microsoft مسمّيتها Retired.",
+    "M365_AUDIT_PLATFORM": "Audit Platform: البنية اللي بيشتغل عليها Audit Premium (retention أطول و events إضافية)."
   },
   "legend": {
     "MDE": "Microsoft Defender for Endpoint - حماية الأجهزة، ومتوفر بخطتين P1 و P2",
