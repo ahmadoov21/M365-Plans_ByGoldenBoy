@@ -140,8 +140,8 @@ section{margin:0 0 22px}
 h2{font-size:17px;margin:0 0 10px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.legend div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
-.legend b{display:inline-block;min-width:48px;color:var(--brand);font-size:14px;direction:ltr}
+.legend > div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.legend b{display:inline-block;min-width:44px;color:var(--brand);font-size:14px}
 .changes li{margin:4px 0;font-size:14px}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-end:6px}
 .t-added{background:#dcfce7;color:#166534}.t-removed{background:#fee2e2;color:#991b1b}
@@ -150,7 +150,7 @@ h2{font-size:17px;margin:0 0 10px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
 .controls input[type=search],.controls select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;min-width:240px}
 .controls label{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
-.count{color:var(--muted);font-size:13px;margin-inline-start:auto}
+.count{color:var(--muted);font-size:13px;margin-left:auto}
 .tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-height:78vh}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
@@ -160,11 +160,14 @@ thead th small{display:block;font-weight:400;opacity:.7;font-size:11px}
 td.plan{direction:ltr;text-align:left;min-width:230px}
 td.plan b{display:block}
 td.plan code{color:var(--muted);font-size:11px}
-td.desc{min-width:320px;max-width:430px}
+td.desc{min-width:320px;max-width:430px;text-align:right;line-height:1.7}
+.matrix{text-align:left}.matrix th{text-align:left}th.ar-h{text-align:right}
+.legend .en{font-size:13px}.legend .ar{color:var(--muted);font-size:13px;margin-top:3px}
+bdi{unicode-bidi:isolate}
 td.mark{text-align:center;font-size:16px;width:92px}
 .yes{color:var(--ok);font-weight:700}.no{color:#cbd5e1}
 tr.diff td{background:var(--diff)}
-tr.cat td{background:var(--cat);font-weight:700;text-align:right;unicode-bidi:plaintext}
+tr.cat td{background:var(--cat);font-weight:700;text-align:left}
 thead th.add{background:#334155}
 details summary{cursor:pointer;font-weight:600}
 footer{color:var(--muted);font-size:12px;margin-top:26px}
@@ -182,10 +185,28 @@ function apply(){
     });
     tb.querySelector('tr.cat').hidden=!any;
   });
-  cnt.textContent=shown+' service plan';
+  cnt.textContent=shown+' service plans';
 }
 [q,diff,cat].forEach(el=>el.addEventListener('input',apply));apply();
 """
+
+LATIN_RUN = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .:/+&_'\"\-]*[A-Za-z0-9]|[A-Za-z0-9]")
+
+
+def mixed(text):
+    """Isolate each English run inside Arabic text as LTR (escaping each piece), so mixed sentences render in order."""
+    out, pos = [], 0
+    for m in LATIN_RUN.finditer(text):
+        out.append(E(text[pos:m.start()]))
+        out.append(f'<bdi dir="ltr">{E(m.group(0))}</bdi>')
+        pos = m.end()
+    out.append(E(text[pos:]))
+    return "".join(out)
+
+
+FOOTER = """الصفوف المظللة فيها plans مش موجودة بكل الرخص (أعمدة الـ add-on لحالها، الرمادية، ما بتنحسب بالمقارنة). المقارنة على مستوى الـ service plan حسب بيانات Microsoft الرسمية، والـ SKUs اللي Microsoft ما نشرتها بالـ CSV لسا ما بتبين هون.
+الأعمدة اللي فيها "+" هي رخصة أساسية مع add-on، ومحسوبة كاتحاد الـ plans تبع الاتنين."""
+
 
 TYPE_LABEL = {"added": "انضاف", "removed": "انشال", "new_sku": "SKU جديدة", "retired_sku": "SKU انشالت"}
 
@@ -201,8 +222,8 @@ def render(skus, plans, cols, changelog, last_mod):
     a(f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M365 Security Licensing Matrix</title><style>{CSS}</style></head><body><div class="wrap">
-<header><h1>مصفوفة الأمان لرخص Microsoft 365</h1>
-<p>الفروقات الأمنية بين الرخص والإضافات، بتتحدث كل يوم من المصدر الرسمي تبع Microsoft بس.</p></header>
+<header><h1>{mixed("مصفوفة الأمان لرخص Microsoft 365")}</h1>
+<p>{mixed("الفروقات الأمنية بين الرخص والإضافات، بتتحدث كل يوم من المصدر الرسمي تبع Microsoft بس.")}</p></header>
 <div class="meta">
 <span class="chip">المصدر: <a href="{E(src['learn_url'])}" target="_blank" rel="noopener">Microsoft Learn — Product names and service plan identifiers for licensing</a></span>
 <span class="chip">آخر تعديل من Microsoft: <b dir="ltr">{E(last_mod)}</b></span>
@@ -210,7 +231,7 @@ def render(skus, plans, cols, changelog, last_mod):
 </div>""")
 
     if warnings:
-        a('<section><div class="warn"><b>ملاحظات</b><ul>' + "".join(f"<li>{E(w)}</li>" for w in warnings) + "</ul></div></section>")
+        a('<section><div class="warn"><b>ملاحظات</b><ul>' + "".join(f"<li>{mixed(w)}</li>" for w in warnings) + "</ul></div></section>")
 
     # Changes
     a('<section><h2>آخر التغييرات</h2><div class="panel">')
@@ -218,30 +239,31 @@ def render(skus, plans, cols, changelog, last_mod):
     if not changelog:
         a('<p style="margin:0;color:var(--muted)">ما في تغييرات مسجلة لهلق. أول تشغيل بيكون baseline، والتغييرات بتنسجل من بعده.</p>')
     else:
-        a('<ul class="changes" style="margin:0;padding-inline-start:18px">')
+        a('<ul class="changes" dir="ltr" style="margin:0;padding-inline-start:18px;text-align:left">')
         for c in recent:
-            a(f"<li><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span><span dir='ltr'>{E(c['date'])}</span> · <b dir='ltr'>{E(c['sku'])}</b> · <span dir='ltr'>{E(c['detail'])}</span></li>")
+            a(f"<li dir='ltr'><span class='tag t-{c['type']}' dir='rtl'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
         a("</ul>")
         if len(changelog) > len(recent):
-            a(f"<details style='margin-top:10px'><summary>السجل الكامل ({len(changelog)})</summary><ul class='changes'>")
+            a(f"<details style='margin-top:10px'><summary>السجل الكامل ({len(changelog)})</summary><ul class='changes' dir='ltr' style='text-align:left'>")
             for c in changelog[len(recent):]:
-                a(f"<li><span class='tag t-{c['type']}'>{TYPE_LABEL.get(c['type'], c['type'])}</span><span dir='ltr'>{E(c['date'])}</span> · <b dir='ltr'>{E(c['sku'])}</b> · <span dir='ltr'>{E(c['detail'])}</span></li>")
+                a(f"<li dir='ltr'><span class='tag t-{c['type']}' dir='rtl'>{TYPE_LABEL.get(c['type'], c['type'])}</span>{E(c['date'])} · <b>{E(c['sku'])}</b> · {E(c['detail'])}</li>")
             a("</ul></details>")
     a("</div></section>")
 
     # Legend
     a('<section><h2>الاختصارات</h2><div class="legend">')
     for k, v in CONFIG["legend"].items():
-        a(f"<div><b>{E(k)}</b> {E(v)}</div>")
+        name, _, ar = v.partition(" - ")
+        a(f'<div><div class="en" dir="ltr"><b>{E(k)}</b> {E(name)}</div><div class="ar" dir="rtl">{mixed(ar)}</div></div>')
     a("</div></section>")
 
     # Matrix
     all_ids = set().union(*(c["plans"] for c in cols.values())) if cols else set()
-    a('<section><h2>Security Matrix</h2><div class="controls">')
-    a('<input type="search" id="q" placeholder="دوّر على plan أو feature…">')
-    a('<select id="cat"><option value="">كل الفئات</option>' + "".join(f'<option value="{E(c)}">{E(c)}</option>' for c in cats) + "</select>")
-    a('<label><input type="checkbox" id="diff"> الفروقات بس</label><span class="count" id="cnt"></span></div>')
-    a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th>شو بتشمل</th>')
+    a('<section class="matrix" dir="ltr"><h2>Security Matrix</h2><div class="controls">')
+    a('<input type="search" id="q" dir="auto" placeholder="Search plan / feature — دوّر…">')
+    a('<select id="cat"><option value="">All categories</option>' + "".join(f'<option value="{E(c)}">{E(c)}</option>' for c in cats) + "</select>")
+    a('<label><input type="checkbox" id="diff"> Differences only <span dir="rtl">(الفروقات بس)</span></label><span class="count" id="cnt"></span></div>')
+    a('<div class="tablebox"><table><thead><tr><th>Service plan</th><th class="ar-h" dir="rtl">شو بتشمل</th>')
     for label, c in cols.items():
         tag = " add" if label in addon_only else ""
         a(f'<th class="lic{tag}" dir="ltr">{E(label)}<small>{len(c["plans"])} security plans</small></th>')
@@ -259,13 +281,12 @@ def render(skus, plans, cols, changelog, last_mod):
             desc = descs.get(pl["name"], "—")
             klass = "row" if all(base_hits) else "row diff"
             text = f"{pl['friendly']} {pl['name']} {desc}".lower()
-            a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc">{E(desc)}</td>')
+            a(f'<tr class="{klass}" data-text="{E(text)}"><td class="plan"><b>{E(pl["friendly"])}</b><code>{E(pl["name"])}</code></td><td class="desc" dir="rtl">{mixed(desc)}</td>')
             a("".join(f'<td class="mark">{"<span class=yes>&#10004;</span>" if h else "<span class=no>&mdash;</span>"}</td>' for h in hits))
             a("</tr>")
         a("</tbody>")
     a("</table></div></section>")
-    a(f"""<footer>الصفوف المظللة فيها plans مش موجودة بكل الرخص (أعمدة الـ add-on لحالها، الرمادية، ما بتنحسب بالمقارنة). المقارنة على مستوى الـ service plan حسب بيانات Microsoft الرسمية، والـ SKUs اللي Microsoft ما نشرتها بالـ CSV لسا ما بتبين هون.
-الأعمدة اللي فيها "+" هي رخصة أساسية مع add-on، ومحسوبة كاتحاد الـ plans تبع الاتنين.</footer>
+    a(f"""<footer>{mixed(FOOTER)}</footer>
 </div><script>{JS}</script></body></html>""")
     return "".join(p)
 
