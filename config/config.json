@@ -102,7 +102,7 @@
     "M365_COPILOT_SHAREPOINT": "Copilot in SharePoint: AI help to create and update sites and pages, and agents built on SharePoint content.",
     "GRAPH_CONNECTORS_COPILOT": "Copilot (Graph) connectors that index external data into Microsoft Graph so Copilot can use it; results are permission-trimmed.",
     "M365_COPILOT_CONNECTORS": "Power Platform connectors that let Copilot and agents call external services and data sources.",
-    "Bing_Chat_Enterprise": "Microsoft 365 Copilot Chat (web-grounded) with enterprise data protection for signed-in Entra users: prompts and responses are not used to train the underlying models. Microsoft lists the E3 entry as RETIRED.",
+    "Bing_Chat_Enterprise": "Microsoft 365 Copilot Chat (web-grounded) with enterprise data protection for signed-in Entra users: prompts and responses are not used to train the underlying models.",
     "COPILOT_STUDIO_IN_COPILOT_FOR_M365": "Copilot Studio inside Microsoft 365 Copilot: build and extend agents that work with Microsoft 365 data.",
     "POWER_VIRTUAL_AGENTS_O365_P2": "Copilot Studio (formerly Power Virtual Agents) for Microsoft 365: build basic agents and chatbots in Teams with standard connectors.",
     "POWER_VIRTUAL_AGENTS_O365_P3": "Copilot Studio (formerly Power Virtual Agents) for Microsoft 365: build basic agents and chatbots in Teams with standard connectors.",

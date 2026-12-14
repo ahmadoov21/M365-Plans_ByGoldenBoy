@@ -66,6 +66,9 @@ def views():
     return out
 
 
+STALE_NAME = re.compile(r"^(RETIRED|DO NOT USE)\b", re.I)
+
+
 def build_index(rows):
     skus, plans = {}, {}
     for r in rows:
@@ -74,10 +77,12 @@ def build_index(rows):
         if not sid or not pid:
             continue
         sku = skus.setdefault(sid, {"id": sid, "name": (r.get("Product_Display_Name") or "").strip(), "all": set()})
+        name = (r.get("Service_Plan_Name") or "").strip()
+        friendly = (r.get("Service_Plans_Included_Friendly_Names") or "").strip() or name
         if pid not in plans:
-            name = (r.get("Service_Plan_Name") or "").strip()
-            friendly = (r.get("Service_Plans_Included_Friendly_Names") or "").strip()
-            plans[pid] = {"id": pid, "name": name, "friendly": friendly or name}
+            plans[pid] = {"id": pid, "name": name, "friendly": friendly}
+        elif STALE_NAME.match(plans[pid]["friendly"]) and not STALE_NAME.match(friendly):
+            plans[pid]["friendly"] = friendly   # same plan listed under several SKUs: prefer the current name
         sku["all"].add(pid)
     return skus, plans
 
