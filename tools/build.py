@@ -221,9 +221,9 @@ def render(skus, plans, cols, changelog, last_mod):
     a = p.append
     a(f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M365 Security Licensing Matrix</title><style>{CSS}</style></head><body><div class="wrap">
-<header><h1>{mixed("مصفوفة الأمان لرخص Microsoft 365")}</h1>
-<p>{mixed("الفروقات الأمنية بين الرخص والإضافات، بتتحدث كل يوم من المصدر الرسمي تبع Microsoft بس.")}</p></header>
+<title>M365 Security</title><style>{CSS}</style></head><body><div class="wrap">
+<header dir="ltr" style="text-align:left"><h1>M365 Security</h1>
+<p>Security Comparison Between Licenses and Add-ons</p></header>
 <div class="meta">
 <span class="chip">المصدر: <a href="{E(src['learn_url'])}" target="_blank" rel="noopener">Microsoft Learn — Product names and service plan identifiers for licensing</a></span>
 <span class="chip">آخر تعديل من Microsoft: <b dir="ltr">{E(last_mod)}</b></span>
